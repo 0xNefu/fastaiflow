@@ -3,7 +3,8 @@ const title = Astro.props.title || "Txchya | Decision Intelligence";
 const siteUrl = "https://ai.txchya.com";
 const defaultDescription = "Txchya - Bounded intelligence for real-world decisions. Verified knowledge, expert routing, and transparent guidance.";
 const description = Astro.props.description || defaultDescription;
-const ogImage = Astro.props.ogImage || `${siteUrl}/og-ai.jpg`;
+const ogImage = Astro.props.ogImage || `${siteUrl}/og-image.jpg`;
+const canonicalUrl = Astro.props.canonicalUrl || siteUrl;
 ---
 
 <!DOCTYPE html>
@@ -13,26 +14,94 @@ const ogImage = Astro.props.ogImage || `${siteUrl}/og-ai.jpg`;
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   
+  <!-- Core Meta Tags -->
   <meta name="theme-color" content="#ffffff" id="theme-color">
   <meta name="description" content={description}>
+  <meta name="keywords" content="AI, decision intelligence, trading, investment, blockchain, crypto, artificial intelligence, machine learning">
+  <meta name="author" content="Txchya">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow">
   
+  <!-- OpenGraph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content={siteUrl} />
+  <meta property="og:url" content={canonicalUrl} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="Txchya AI - Decision Intelligence Platform" />
   <meta property="og:site_name" content="Txchya" />
+  <meta property="og:locale" content="en_US" />
   
+  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:creator" content="@txchyaai" />
+  <meta name="twitter:site" content="@txchyaai" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:image:alt" content="Txchya AI - Decision Intelligence Platform" />
   
+  <!-- Additional Social -->
+  <meta property="og:see_also" content="https://github.com/0xNefu/ai-txchya-com" />
+  <meta property="og:see_also" content="https://twitter.com/txchyaai" />
+  <meta property="og:see_also" content="https://t.me/txchyon" />
+  
+  <!-- Canonical & Alternate -->
+  <link rel="canonical" href={canonicalUrl} />
+  
+  <!-- Icons & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="/txchyon-logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   
-  <link rel="icon" type="image/svg+xml" href="/txchyon-logo.svg">
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Txchya",
+      "alternateName": "Txchya AI",
+      "description": "${description}",
+      "url": "${siteUrl}",
+      "image": "${ogImage}",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Txchya",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "${siteUrl}/txchyon-logo.svg",
+          "width": 60,
+          "height": 60
+        },
+        "sameAs": [
+          "https://github.com/0xNefu/ai-txchya-com",
+          "https://twitter.com/txchyaai",
+          "https://t.me/txchyon"
+        ]
+      },
+      "mainEntity": {
+        "@type": "Service",
+        "name": "Decision Intelligence Platform",
+        "description": "AI-powered decision intelligence with verified knowledge and expert routing",
+        "serviceType": "Artificial Intelligence",
+        "areaServed": "Worldwide",
+        "offers": {
+          "@type": "Offer",
+          "category": "SoftwareService"
+        }
+      }
+    }
+  </script>
   
   <style>
     /* ===== THEME VARIABLES ===== */
