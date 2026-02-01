@@ -9,6 +9,11 @@ export default defineConfig({
       title: 'Txchya Documentation',
       description: 'How Txchya works: architecture, usage, and transparency.',
       customCss: ['./src/styles/docs.css'],
+      // CORRECT: Change 'socialLinks' to 'social'
+      social: {
+        github: 'https://github.com/0xNefu/ai-txchya-com',
+        discord: 'https://t.me/txchyon',
+      },
       sidebar: [
         {
           label: 'Getting Started',
@@ -41,10 +46,6 @@ export default defineConfig({
             { label: 'Limitations', slug: 'transparency/limitations' },
           ]
         }
-      ],
-      socialLinks: [
-        { icon: 'github', href: 'https://github.com/0xNefu/TxchyaAI' },
-        { icon: 'twitter', href: 'https://twitter.com/txchyaai' },
       ],
     }),
   ],
