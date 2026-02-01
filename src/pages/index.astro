@@ -1,10 +1,10 @@
----
-// src/pages/index.astro - FIXED CENTERING
+﻿---
+// src/pages/index.astro - FIXED for Dark Mode
 import BaseLayout from '../layouts/Base.astro';
 ---
 
 <BaseLayout title="TXCHYA | Decision Intelligence Layer">
-  <!-- Clean, professional styles -->
+  <!-- Clean, professional styles with CSS variables -->
   <style>
     :root {
       --primary-blue: #2563eb;
@@ -13,6 +13,19 @@ import BaseLayout from '../layouts/Base.astro';
       --dark-bg: #0f172a;
       --light-bg: #f8fafc;
       --card-bg: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+    
+    html.dark {
+      --light-bg: #0f172a;
+      --card-bg: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
     }
     
     /* Reset for centering */
@@ -20,11 +33,14 @@ import BaseLayout from '../layouts/Base.astro';
       margin: 0;
       padding: 0;
       overflow-x: hidden;
+      background: var(--light-bg);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
     
     /* Professional background */
     .professional-bg {
-      background: linear-gradient(135deg, var(--light-bg) 0%, #ffffff 100%);
+      background: var(--light-bg);
       min-height: 100vh;
       width: 100%;
     }
@@ -35,6 +51,12 @@ import BaseLayout from '../layouts/Base.astro';
         linear-gradient(90deg, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
       background-size: 40px 40px;
       width: 100%;
+    }
+    
+    html.dark .grid-pattern {
+      background-image: 
+        linear-gradient(rgba(96, 165, 250, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96, 165, 250, 0.05) 1px, transparent 1px);
     }
     
     /* Main content wrapper */
@@ -91,7 +113,7 @@ import BaseLayout from '../layouts/Base.astro';
     /* Subtitle */
     .subtitle {
       font-size: 1.25rem;
-      color: #475569;
+      color: var(--text-secondary);
       line-height: 1.6;
       max-width: 600px;
       margin: 0 auto 3rem;
@@ -108,8 +130,15 @@ import BaseLayout from '../layouts/Base.astro';
       box-shadow: 
         0 10px 25px rgba(0, 0, 0, 0.05),
         0 1px 3px rgba(0, 0, 0, 0.1);
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-color);
       width: calc(100% - 3rem);
+      transition: all 0.3s ease;
+    }
+    
+    html.dark .ai-interface {
+      box-shadow: 
+        0 10px 25px rgba(0, 0, 0, 0.2),
+        0 1px 3px rgba(0, 0, 0, 0.3);
     }
     
     .ai-input-container {
@@ -122,19 +151,29 @@ import BaseLayout from '../layouts/Base.astro';
     .ai-input {
       flex: 1;
       padding: 1rem 1.5rem;
-      border: 2px solid #e2e8f0;
+      border: 2px solid var(--border-color);
       border-radius: 12px;
       font-size: 1rem;
       font-family: 'Inter', sans-serif;
       transition: all 0.2s ease;
       width: 100%;
       box-sizing: border-box;
+      background: var(--light-bg);
+      color: var(--text-primary);
     }
     
     .ai-input:focus {
       outline: none;
       border-color: var(--primary-blue);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    
+    html.dark .ai-input:focus {
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+    }
+    
+    .ai-input::placeholder {
+      color: var(--text-muted);
     }
     
     .ai-submit {
@@ -155,12 +194,16 @@ import BaseLayout from '../layouts/Base.astro';
       box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
     }
     
+    html.dark .ai-submit:hover {
+      box-shadow: 0 5px 15px rgba(96, 165, 250, 0.3);
+    }
+    
     .ai-disclaimer {
       font-size: 0.875rem;
-      color: #64748b;
+      color: var(--text-muted);
       text-align: center;
       padding: 1rem;
-      background: #f1f5f9;
+      background: var(--light-bg);
       border-radius: 10px;
       border-left: 4px solid var(--primary-blue);
       width: 100%;
@@ -182,7 +225,7 @@ import BaseLayout from '../layouts/Base.astro';
       border-radius: 16px;
       padding: 2rem;
       text-decoration: none;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-color);
       transition: all 0.3s ease;
       position: relative;
       overflow: hidden;
@@ -208,6 +251,10 @@ import BaseLayout from '../layouts/Base.astro';
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
     }
     
+    html.dark .domain-card:hover {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    
     .domain-card:hover::before {
       transform: scaleX(1);
     }
@@ -221,31 +268,38 @@ import BaseLayout from '../layouts/Base.astro';
       justify-content: center;
       font-size: 1.5rem;
       margin-bottom: 1.5rem;
-      background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+      background: linear-gradient(135deg, 
+        color-mix(in srgb, var(--primary-blue) 10%, transparent 90%),
+        color-mix(in srgb, var(--primary-blue) 5%, transparent 95%)
+      );
       color: var(--primary-blue);
     }
     
     .domain-title {
       font-size: 1.25rem;
       font-weight: 700;
-      color: #1e293b;
+      color: var(--text-primary);
       margin-bottom: 0.75rem;
     }
     
     .domain-desc {
       font-size: 0.95rem;
-      color: #64748b;
+      color: var(--text-secondary);
       line-height: 1.5;
     }
     
     /* How It Works Section */
     .how-it-works {
-      background: var(--dark-bg);
-      color: white;
+      background: var(--light-bg);
+      color: var(--text-primary);
       padding: 5rem 2rem;
       margin-top: 5rem;
       border-radius: 30px 30px 0 0;
       width: 100%;
+    }
+    
+    html.dark .how-it-works {
+      background: var(--light-bg);
     }
     
     .how-it-works .container {
@@ -267,9 +321,9 @@ import BaseLayout from '../layouts/Base.astro';
     .process-step {
       text-align: center;
       padding: 2rem;
-      background: rgba(255, 255, 255, 0.05);
+      background: color-mix(in srgb, currentColor 5%, transparent);
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border-color);
     }
     
     .step-number {
@@ -323,7 +377,7 @@ import BaseLayout from '../layouts/Base.astro';
     
     .trust-label {
       font-size: 0.9rem;
-      color: #64748b;
+      color: var(--text-secondary);
       text-transform: uppercase;
       letter-spacing: 1px;
     }
@@ -388,6 +442,12 @@ import BaseLayout from '../layouts/Base.astro';
         gap: 1.5rem;
       }
     }
+    
+    /* Force dark mode for all text */
+    html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6,
+    html.dark p, html.dark span, html.dark div:not(.social-link):not(.brand-name):not(.txchyon-logo) {
+      color: var(--text-primary) !important;
+    }
   </style>
 
   <!-- Professional Background -->
@@ -413,7 +473,7 @@ import BaseLayout from '../layouts/Base.astro';
           
           <!-- AI Input Interface -->
           <div class="ai-interface">
-            <h3 style="text-align: center; margin-bottom: 2rem; color: #1e293b;">
+            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--text-primary);">
               What do you need help with right now?
             </h3>
             
@@ -437,10 +497,10 @@ import BaseLayout from '../layouts/Base.astro';
           
           <!-- Domains Grid -->
           <div style="margin-top: 4rem; width: 100%;">
-            <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 2rem; color: #1e293b; text-align: center;">
+            <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 2rem; color: var(--text-primary); text-align: center;">
               Life Critical Databases
             </h2>
-            <p style="color: #64748b; max-width: 600px; margin: 0 auto 3rem; text-align: center;">
+            <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 3rem; text-align: center;">
               Verified knowledge nodes for decisions that matter
             </p>
             
@@ -506,41 +566,41 @@ import BaseLayout from '../layouts/Base.astro';
       <!-- How It Works -->
       <section class="how-it-works">
         <div class="container">
-          <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; text-align: center;">
+          <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; text-align: center; color: var(--text-primary);">
             How Txchya AI Works
           </h2>
-          <p style="font-size: 1.125rem; opacity: 0.9; text-align: center; max-width: 700px; margin: 0 auto 3rem;">
+          <p style="font-size: 1.125rem; opacity: 0.9; text-align: center; max-width: 700px; margin: 0 auto 3rem; color: var(--text-secondary);">
             Not an oracle. Infrastructure for better decisions.
           </p>
           
           <div class="process-steps">
             <div class="process-step">
               <div class="step-number">1</div>
-              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">Understand Intent</h3>
-              <p style="opacity: 0.9; font-size: 0.95rem;">
+              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Understand Intent</h3>
+              <p style="opacity: 0.9; font-size: 0.95rem; color: var(--text-secondary);">
                 Clarify what you actually need, filter noise, identify the right domain and risk level.
               </p>
             </div>
             
             <div class="process-step">
               <div class="step-number">2</div>
-              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">Apply Verified Knowledge</h3>
-              <p style="opacity: 0.9; font-size: 0.95rem;">
+              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Apply Verified Knowledge</h3>
+              <p style="opacity: 0.9; font-size: 0.95rem; color: var(--text-secondary);">
                 Pull from bounded, auditable data sources – not the open internet. No hallucinations.
               </p>
             </div>
             
             <div class="process-step">
               <div class="step-number">3</div>
-              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">Guide to Action</h3>
-              <p style="opacity: 0.9; font-size: 0.95rem;">
+              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Guide to Action</h3>
+              <p style="opacity: 0.9; font-size: 0.95rem; color: var(--text-secondary);">
                 Provide clear options, explain tradeoffs, and connect you to vetted real-world solutions.
               </p>
             </div>
           </div>
           
           <div style="text-align: center; margin-top: 4rem;">
-            <a href="/docs" style="display: inline-block; padding: 1rem 2rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; color: white; text-decoration: none; font-weight: 600; transition: all 0.2s ease;">
+            <a href="/docs" style="display: inline-block; padding: 1rem 2rem; background: color-mix(in srgb, currentColor 10%, transparent); border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-primary); text-decoration: none; font-weight: 600; transition: all 0.2s ease;">
               Read Our Transparency Docs →
             </a>
           </div>
@@ -550,7 +610,7 @@ import BaseLayout from '../layouts/Base.astro';
       <!-- Trust Indicators -->
       <section class="section">
         <div class="container text-center">
-          <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 3rem; color: #1e293b;">
+          <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 3rem; color: var(--text-primary);">
             Built for Trust & Scale
           </h2>
           
@@ -558,7 +618,7 @@ import BaseLayout from '../layouts/Base.astro';
             <div class="trust-item">
               <div class="trust-number">0</div>
               <div class="trust-label">Hallucinations</div>
-              <p style="font-size: 0.875rem; color: #64748b; margin-top: 0.5rem;">
+              <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
                 Bounded, verified data only
               </p>
             </div>
@@ -566,7 +626,7 @@ import BaseLayout from '../layouts/Base.astro';
             <div class="trust-item">
               <div class="trust-number">100M+</div>
               <div class="trust-label">Designed Scale</div>
-              <p style="font-size: 0.875rem; color: #64748b; margin-top: 0.5rem;">
+              <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
                 Horizontal architecture
               </p>
             </div>
@@ -574,7 +634,7 @@ import BaseLayout from '../layouts/Base.astro';
             <div class="trust-item">
               <div class="trust-number">10</div>
               <div class="trust-label">Domain Nodes</div>
-              <p style="font-size: 0.875rem; color: #64748b; margin-top: 0.5rem;">
+              <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
                 Specialized knowledge banks
               </p>
             </div>
@@ -582,7 +642,7 @@ import BaseLayout from '../layouts/Base.astro';
             <div class="trust-item">
               <div class="trust-number">100%</div>
               <div class="trust-label">Transparency</div>
-              <p style="font-size: 0.875rem; color: #64748b; margin-top: 0.5rem;">
+              <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
                 Full disclosure methodology
               </p>
             </div>

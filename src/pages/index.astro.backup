@@ -1,0 +1,722 @@
+---
+// src/pages/index.astro - FIXED for Dark Mode
+import BaseLayout from '../layouts/Base.astro';
+---
+
+<BaseLayout title="TXCHYA | Decision Intelligence Layer">
+  <!-- Clean, professional styles with CSS variables -->
+  <style>
+    :root {
+      --primary-blue: #2563eb;
+      --primary-purple: #7c3aed;
+      --primary-pink: #db2777;
+      --dark-bg: #0f172a;
+      --light-bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+    
+    .dark {
+      --light-bg: #0f172a;
+      --card-bg: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+    }
+    
+    /* Reset for centering */
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--light-bg);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    
+    /* Professional background */
+    .professional-bg {
+      background: var(--light-bg);
+      min-height: 100vh;
+      width: 100%;
+    }
+    
+    .grid-pattern {
+      background-image: 
+        linear-gradient(rgba(37, 99, 235, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      width: 100%;
+    }
+    
+    .dark .grid-pattern {
+      background-image: 
+        linear-gradient(rgba(96, 165, 250, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96, 165, 250, 0.05) 1px, transparent 1px);
+    }
+    
+    /* Main content wrapper */
+    .main-wrapper {
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+    }
+    
+    /* Professional AI Typing */
+    .ai-typing {
+      font-family: 'Courier New', monospace;
+      color: var(--primary-blue);
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-bottom: 3rem;
+      min-height: 1.2em;
+      border-right: 2px solid var(--primary-blue);
+      padding-right: 3px;
+      text-align: center;
+      opacity: 0.9;
+    }
+    
+    .cursor {
+      animation: blink 1s infinite;
+    }
+    
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    
+    /* Professional Gradient Title */
+    .professional-title {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.5rem, 8vw, 5rem);
+      line-height: 1.1;
+      margin-bottom: 2rem;
+      text-align: center;
+      width: 100%;
+    }
+    
+    .title-gradient {
+      background: linear-gradient(90deg, var(--primary-blue), var(--primary-purple));
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+    
+    /* Subtitle */
+    .subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      text-align: center;
+    }
+    
+    /* AI Input Interface */
+    .ai-interface {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 700px;
+      margin: 2rem auto 4rem;
+      box-shadow: 
+        0 10px 25px rgba(0, 0, 0, 0.05),
+        0 1px 3px rgba(0, 0, 0, 0.1);
+      border: 1px solid var(--border-color);
+      width: calc(100% - 3rem);
+      transition: all 0.3s ease;
+    }
+    
+    .dark .ai-interface {
+      box-shadow: 
+        0 10px 25px rgba(0, 0, 0, 0.2),
+        0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+    
+    .ai-input-container {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      width: 100%;
+    }
+    
+    .ai-input {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s ease;
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--light-bg);
+      color: var(--text-primary);
+    }
+    
+    .ai-input:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    
+    .dark .ai-input:focus {
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+    }
+    
+    .ai-input::placeholder {
+      color: var(--text-muted);
+    }
+    
+    .ai-submit {
+      padding: 1rem 2rem;
+      background: linear-gradient(90deg, var(--primary-blue), var(--primary-purple));
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    
+    .ai-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+    }
+    
+    .dark .ai-submit:hover {
+      box-shadow: 0 5px 15px rgba(96, 165, 250, 0.3);
+    }
+    
+    .ai-disclaimer {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 1rem;
+      background: var(--light-bg);
+      border-radius: 10px;
+      border-left: 4px solid var(--primary-blue);
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    /* Domains Grid */
+    .domains-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem auto;
+      max-width: 1200px;
+      width: calc(100% - 3rem);
+    }
+    
+    .domain-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 2rem;
+      text-decoration: none;
+      border: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .domain-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--primary-purple));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .domain-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary-blue);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+    
+    .dark .domain-card:hover {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    
+    .domain-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .domain-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, 
+        color-mix(in srgb, var(--primary-blue) 10%, transparent 90%),
+        color-mix(in srgb, var(--primary-blue) 5%, transparent 95%)
+      );
+      color: var(--primary-blue);
+    }
+    
+    .domain-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+    
+    .domain-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    
+    /* How It Works Section */
+    .how-it-works {
+      background: var(--light-bg);
+      color: var(--text-primary);
+      padding: 5rem 2rem;
+      margin-top: 5rem;
+      border-radius: 30px 30px 0 0;
+      width: 100%;
+    }
+    
+    .dark .how-it-works {
+      background: var(--light-bg);
+    }
+    
+    .how-it-works .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .process-step {
+      text-align: center;
+      padding: 2rem;
+      background: color-mix(in srgb, currentColor 5%, transparent);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .step-number {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin: 0 auto 1.5rem;
+    }
+    
+    /* CTA Section */
+    .cta-section {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+      color: white;
+      border-radius: 20px;
+      margin: 4rem auto;
+      max-width: 800px;
+      width: calc(100% - 4rem);
+    }
+    
+    /* Trust Indicators */
+    .trust-indicators {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin: 4rem auto;
+      flex-wrap: wrap;
+      max-width: 1200px;
+    }
+    
+    .trust-item {
+      text-align: center;
+      padding: 1.5rem;
+      min-width: 200px;
+    }
+    
+    .trust-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 0.5rem;
+    }
+    
+    .trust-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    /* Container utilities - FIXED */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      box-sizing: border-box;
+    }
+    
+    .section {
+      padding: 5rem 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .text-center {
+      text-align: center;
+      width: 100%;
+    }
+    
+    /* Responsive fixes */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      
+      .professional-title {
+        font-size: 2.5rem;
+        padding: 0 1rem;
+      }
+      
+      .ai-interface {
+        padding: 1.5rem;
+        margin: 1rem auto 3rem;
+        width: calc(100% - 2rem);
+      }
+      
+      .ai-input-container {
+        flex-direction: column;
+      }
+      
+      .ai-submit {
+        width: 100%;
+      }
+      
+      .section {
+        padding: 3rem 0;
+      }
+      
+      .domains-grid {
+        grid-template-columns: 1fr;
+        width: calc(100% - 2rem);
+      }
+      
+      .trust-indicators {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+    }
+    
+    /* Force dark mode for all text */
+    .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6,
+    .dark p, .dark span, .dark div:not(.social-link):not(.brand-name):not(.txchyon-logo) {
+      color: var(--text-primary) !important;
+    }
+  </style>
+
+  <!-- Professional Background -->
+  <div class="professional-bg grid-pattern">
+    <div class="main-wrapper">
+      
+      <!-- Hero Section -->
+      <section class="section">
+        <div class="container text-center">
+          <!-- AI Typing Terminal -->
+          <div class="ai-typing" id="aiTyping"></div>
+          
+          <!-- Main Title -->
+          <h1 class="professional-title">
+            <span class="title-gradient">TXCHYA</span>
+          </h1>
+          
+          <!-- Subtitle -->
+          <p class="subtitle">
+            A purpose built intelligence layer that connects you to verified knowledge 
+            and real world experts for life critical decisions.
+          </p>
+          
+          <!-- AI Input Interface -->
+          <div class="ai-interface">
+            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--text-primary);">
+              What do you need help with right now?
+            </h3>
+            
+            <div class="ai-input-container">
+              <input 
+                type="text" 
+                class="ai-input" 
+                placeholder="Example: I need a trustworthy roofing company in Florida..."
+                id="aiInput"
+              >
+              <button class="ai-submit" id="aiSubmit">
+                Ask Txchya
+              </button>
+            </div>
+            
+            <div class="ai-disclaimer">
+              <strong>Transparency note:</strong> I'll help you find the right solution based on verified data. 
+              I don't replace professionals. All recommendations are justified and alternatives are shown.
+            </div>
+          </div>
+          
+          <!-- Domains Grid -->
+          <div style="margin-top: 4rem; width: 100%;">
+            <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 2rem; color: var(--text-primary); text-align: center;">
+              Life Critical Databases
+            </h2>
+            <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 3rem; text-align: center;">
+              Verified knowledge nodes for decisions that matter
+            </p>
+            
+            <div class="domains-grid">
+              <!-- Legal & Claims -->
+              <a href="/legal" class="domain-card">
+                <div class="domain-icon">⚖️</div>
+                <h3 class="domain-title">Legal & Claims</h3>
+                <p class="domain-desc">
+                  Navigate legal complexities with verified guidance and vetted attorney connections.
+                </p>
+              </a>
+              
+              <!-- Home & Property -->
+              <a href="/home" class="domain-card">
+                <div class="domain-icon">🏠</div>
+                <h3 class="domain-title">Home & Property</h3>
+                <p class="domain-desc">
+                  Find trustworthy contractors, evaluate services, and make informed property decisions.
+                </p>
+              </a>
+              
+              <!-- Money & Crypto -->
+              <a href="/finance" class="domain-card">
+                <div class="domain-icon">💰</div>
+                <h3 class="domain-title">Money & Crypto</h3>
+                <p class="domain-desc">
+                  Financial guidance, DeFi strategies, and vetted service providers you can trust.
+                </p>
+              </a>
+              
+              <!-- Business & Work -->
+              <a href="/business" class="domain-card">
+                <div class="domain-icon">💼</div>
+                <h3 class="domain-title">Business & Work</h3>
+                <p class="domain-desc">
+                  Business formation, contract review, and professional service recommendations.
+                </p>
+              </a>
+              
+              <!-- Health Navigation -->
+              <a href="/health" class="domain-card">
+                <div class="domain-icon">🏥</div>
+                <h3 class="domain-title">Health Navigation</h3>
+                <p class="domain-desc">
+                  Understand healthcare options, insurance, and find qualified medical professionals.
+                </p>
+              </a>
+              
+              <!-- Technology & Security -->
+              <a href="/tech" class="domain-card">
+                <div class="domain-icon">🔐</div>
+                <h3 class="domain-title">Technology & Security</h3>
+                <p class="domain-desc">
+                  Cybersecurity, software decisions, and technology implementation guidance.
+                </p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- How It Works -->
+      <section class="how-it-works">
+        <div class="container">
+          <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; text-align: center; color: var(--text-primary);">
+            How Txchya AI Works
+          </h2>
+          <p style="font-size: 1.125rem; opacity: 0.9; text-align: center; max-width: 700px; margin: 0 auto 3rem; color: var(--text-secondary);">
+            Not an oracle. Infrastructure for better decisions.
+          </p>
+          
+          <div class="process-steps">
+            <div class="process-step">
+              <div class="step-number">1</div>
+              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Understand Intent</h3>
+              <p style="opacity: 0.9; font-size: 0.95rem; color: var(--text-secondary);">
+                Clarify what you actually need, filter noise, identify the right domain and risk level.
+              </p>
+            </div>
+            
+            <div class="process-step">
+              <div class="step-number">2</div>
+              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Apply Verified Knowledge</h3>
+              <p style="opacity: 0.9; font-size: 0.95rem; color: var(--text-secondary);">
+                Pull from bounded, auditable data sources – not the open internet. No hallucinations.
+              </p>
+            </div>
+            
+            <div class="process-step">
+              <div class="step-number">3</div>
+              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Guide to Action</h3>
+              <p style="opacity: 0.9; font-size: 0.95rem; color: var(--text-secondary);">
+                Provide clear options, explain tradeoffs, and connect you to vetted real-world solutions.
+              </p>
+            </div>
+          </div>
+          
+          <div style="text-align: center; margin-top: 4rem;">
+            <a href="/docs" style="display: inline-block; padding: 1rem 2rem; background: color-mix(in srgb, currentColor 10%, transparent); border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-primary); text-decoration: none; font-weight: 600; transition: all 0.2s ease;">
+              Read Our Transparency Docs →
+            </a>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Trust Indicators -->
+      <section class="section">
+        <div class="container text-center">
+          <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 3rem; color: var(--text-primary);">
+            Built for Trust & Scale
+          </h2>
+          
+          <div class="trust-indicators">
+            <div class="trust-item">
+              <div class="trust-number">0</div>
+              <div class="trust-label">Hallucinations</div>
+              <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
+                Bounded, verified data only
+              </p>
+            </div>
+            
+            <div class="trust-item">
+              <div class="trust-number">100M+</div>
+              <div class="trust-label">Designed Scale</div>
+              <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
+                Horizontal architecture
+              </p>
+            </div>
+            
+            <div class="trust-item">
+              <div class="trust-number">10</div>
+              <div class="trust-label">Domain Nodes</div>
+              <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
+                Specialized knowledge banks
+              </p>
+            </div>
+            
+            <div class="trust-item">
+              <div class="trust-number">100%</div>
+              <div class="trust-label">Transparency</div>
+              <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
+                Full disclosure methodology
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Typing Script -->
+  <script>
+    // AI Typing Effect
+    document.addEventListener('DOMContentLoaded', function() {
+      const typingElement = document.getElementById('aiTyping');
+      const messages = [
+        "SYSTEM_INITIALIZED",
+        "VERIFIED_KNOWLEDGE_LOADED",
+        "AWAITING_USER_QUERY",
+        "READY_TO_ROUTE",
+        "DOMAIN_EXPERTS_CONNECTED"
+      ];
+      
+      let messageIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      
+      function type() {
+        const currentMessage = messages[messageIndex];
+        
+        if (isDeleting) {
+          typingElement.textContent = currentMessage.substring(0, charIndex - 1);
+          charIndex--;
+        } else {
+          typingElement.textContent = currentMessage.substring(0, charIndex + 1);
+          charIndex++;
+        }
+        
+        if (!isDeleting && charIndex === currentMessage.length) {
+          isDeleting = true;
+          setTimeout(type, 1500);
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          messageIndex = (messageIndex + 1) % messages.length;
+          setTimeout(type, 500);
+        } else {
+          setTimeout(type, isDeleting ? 50 : 100);
+        }
+      }
+      
+      if (typingElement) {
+        setTimeout(type, 1000);
+      }
+      
+      // Query button handler
+      const queryButton = document.getElementById('aiSubmit');
+      const queryInput = document.getElementById('aiInput');
+      
+      if (queryButton && queryInput) {
+        queryButton.addEventListener('click', function() {
+          const query = queryInput.value.trim();
+          if (query) {
+            // For now, just show alert - will connect to backend later
+            alert(`Query received: "${query}"\n\nThis will be routed to the appropriate domain experts and verified knowledge bases.`);
+          } else {
+            queryInput.focus();
+          }
+        });
+        
+        queryInput.addEventListener('keypress', function(e) {
+          if (e.key === 'Enter') {
+            queryButton.click();
+          }
+        });
+      }
+    });
+  </script>
+</BaseLayout>
