@@ -1,5 +1,5 @@
 ---
-// src/pages/index.astro - PROFESSIONAL TXCHYA AI VERSION
+// src/pages/index.astro - FIXED CENTERING
 import BaseLayout from '../layouts/Base.astro';
 ---
 
@@ -15,10 +15,18 @@ import BaseLayout from '../layouts/Base.astro';
       --card-bg: #ffffff;
     }
     
+    /* Reset for centering */
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    
     /* Professional background */
     .professional-bg {
       background: linear-gradient(135deg, var(--light-bg) 0%, #ffffff 100%);
       min-height: 100vh;
+      width: 100%;
     }
     
     .grid-pattern {
@@ -26,13 +34,14 @@ import BaseLayout from '../layouts/Base.astro';
         linear-gradient(rgba(37, 99, 235, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
       background-size: 40px 40px;
+      width: 100%;
     }
     
-    /* Content container */
-    .content {
+    /* Main content wrapper */
+    .main-wrapper {
+      width: 100%;
+      margin: 0 auto;
       position: relative;
-      z-index: 1;
-      min-height: 100vh;
     }
     
     /* Professional AI Typing */
@@ -66,6 +75,8 @@ import BaseLayout from '../layouts/Base.astro';
       font-size: clamp(3.5rem, 8vw, 5rem);
       line-height: 1.1;
       margin-bottom: 2rem;
+      text-align: center;
+      width: 100%;
     }
     
     .title-gradient {
@@ -84,6 +95,7 @@ import BaseLayout from '../layouts/Base.astro';
       line-height: 1.6;
       max-width: 600px;
       margin: 0 auto 3rem;
+      text-align: center;
     }
     
     /* AI Input Interface */
@@ -97,12 +109,14 @@ import BaseLayout from '../layouts/Base.astro';
         0 10px 25px rgba(0, 0, 0, 0.05),
         0 1px 3px rgba(0, 0, 0, 0.1);
       border: 1px solid #e2e8f0;
+      width: calc(100% - 3rem);
     }
     
     .ai-input-container {
       display: flex;
       gap: 1rem;
       margin-bottom: 1.5rem;
+      width: 100%;
     }
     
     .ai-input {
@@ -113,6 +127,8 @@ import BaseLayout from '../layouts/Base.astro';
       font-size: 1rem;
       font-family: 'Inter', sans-serif;
       transition: all 0.2s ease;
+      width: 100%;
+      box-sizing: border-box;
     }
     
     .ai-input:focus {
@@ -131,6 +147,7 @@ import BaseLayout from '../layouts/Base.astro';
       font-size: 1rem;
       cursor: pointer;
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
     
     .ai-submit:hover {
@@ -146,6 +163,8 @@ import BaseLayout from '../layouts/Base.astro';
       background: #f1f5f9;
       border-radius: 10px;
       border-left: 4px solid var(--primary-blue);
+      width: 100%;
+      box-sizing: border-box;
     }
     
     /* Domains Grid */
@@ -153,7 +172,9 @@ import BaseLayout from '../layouts/Base.astro';
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.5rem;
-      margin: 3rem 0;
+      margin: 3rem auto;
+      max-width: 1200px;
+      width: calc(100% - 3rem);
     }
     
     .domain-card {
@@ -165,6 +186,8 @@ import BaseLayout from '../layouts/Base.astro';
       transition: all 0.3s ease;
       position: relative;
       overflow: hidden;
+      width: 100%;
+      box-sizing: border-box;
     }
     
     .domain-card::before {
@@ -222,6 +245,13 @@ import BaseLayout from '../layouts/Base.astro';
       padding: 5rem 2rem;
       margin-top: 5rem;
       border-radius: 30px 30px 0 0;
+      width: 100%;
+    }
+    
+    .how-it-works .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
     }
     
     .process-steps {
@@ -229,6 +259,9 @@ import BaseLayout from '../layouts/Base.astro';
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 2rem;
       margin-top: 3rem;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
     }
     
     .process-step {
@@ -262,6 +295,7 @@ import BaseLayout from '../layouts/Base.astro';
       border-radius: 20px;
       margin: 4rem auto;
       max-width: 800px;
+      width: calc(100% - 4rem);
     }
     
     /* Trust Indicators */
@@ -269,8 +303,9 @@ import BaseLayout from '../layouts/Base.astro';
       display: flex;
       justify-content: center;
       gap: 3rem;
-      margin: 4rem 0;
+      margin: 4rem auto;
       flex-wrap: wrap;
+      max-width: 1200px;
     }
     
     .trust-item {
@@ -293,22 +328,27 @@ import BaseLayout from '../layouts/Base.astro';
       letter-spacing: 1px;
     }
     
-    /* Container utilities */
+    /* Container utilities - FIXED */
     .container {
       width: 100%;
       max-width: 1200px;
       margin: 0 auto;
       padding: 0 2rem;
+      box-sizing: border-box;
     }
     
     .section {
       padding: 5rem 0;
+      width: 100%;
+      box-sizing: border-box;
     }
     
     .text-center {
       text-align: center;
+      width: 100%;
     }
     
+    /* Responsive fixes */
     @media (max-width: 768px) {
       .container {
         padding: 0 1.5rem;
@@ -316,25 +356,43 @@ import BaseLayout from '../layouts/Base.astro';
       
       .professional-title {
         font-size: 2.5rem;
+        padding: 0 1rem;
       }
       
       .ai-interface {
         padding: 1.5rem;
+        margin: 1rem auto 3rem;
+        width: calc(100% - 2rem);
       }
       
       .ai-input-container {
         flex-direction: column;
       }
       
+      .ai-submit {
+        width: 100%;
+      }
+      
       .section {
         padding: 3rem 0;
+      }
+      
+      .domains-grid {
+        grid-template-columns: 1fr;
+        width: calc(100% - 2rem);
+      }
+      
+      .trust-indicators {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
       }
     }
   </style>
 
   <!-- Professional Background -->
   <div class="professional-bg grid-pattern">
-    <div class="content">
+    <div class="main-wrapper">
       
       <!-- Hero Section -->
       <section class="section">
@@ -378,11 +436,11 @@ import BaseLayout from '../layouts/Base.astro';
           </div>
           
           <!-- Domains Grid -->
-          <div style="margin-top: 4rem;">
-            <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 2rem; color: #1e293b;">
+          <div style="margin-top: 4rem; width: 100%;">
+            <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 2rem; color: #1e293b; text-align: center;">
               Life-Critical Domains
             </h2>
-            <p style="color: #64748b; max-width: 600px; margin: 0 auto 3rem;">
+            <p style="color: #64748b; max-width: 600px; margin: 0 auto 3rem; text-align: center;">
               Verified knowledge nodes for decisions that matter
             </p>
             
@@ -524,4 +582,81 @@ import BaseLayout from '../layouts/Base.astro';
             <div class="trust-item">
               <div class="trust-number">100%</div>
               <div class="trust-label">Transparency</div>
-              <p style="font-size: 0.875
+              <p style="font-size: 0.875rem; color: #64748b; margin-top: 0.5rem;">
+                Full disclosure methodology
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Typing Script -->
+  <script>
+    // AI Typing Effect
+    document.addEventListener('DOMContentLoaded', function() {
+      const typingElement = document.getElementById('aiTyping');
+      const messages = [
+        "SYSTEM_INITIALIZED",
+        "VERIFIED_KNOWLEDGE_LOADED",
+        "AWAITING_USER_QUERY",
+        "READY_TO_ROUTE",
+        "DOMAIN_EXPERTS_CONNECTED"
+      ];
+      
+      let messageIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      
+      function type() {
+        const currentMessage = messages[messageIndex];
+        
+        if (isDeleting) {
+          typingElement.textContent = currentMessage.substring(0, charIndex - 1);
+          charIndex--;
+        } else {
+          typingElement.textContent = currentMessage.substring(0, charIndex + 1);
+          charIndex++;
+        }
+        
+        if (!isDeleting && charIndex === currentMessage.length) {
+          isDeleting = true;
+          setTimeout(type, 1500);
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          messageIndex = (messageIndex + 1) % messages.length;
+          setTimeout(type, 500);
+        } else {
+          setTimeout(type, isDeleting ? 50 : 100);
+        }
+      }
+      
+      if (typingElement) {
+        setTimeout(type, 1000);
+      }
+      
+      // Query button handler
+      const queryButton = document.getElementById('aiSubmit');
+      const queryInput = document.getElementById('aiInput');
+      
+      if (queryButton && queryInput) {
+        queryButton.addEventListener('click', function() {
+          const query = queryInput.value.trim();
+          if (query) {
+            // For now, just show alert - will connect to backend later
+            alert(`Query received: "${query}"\n\nThis will be routed to the appropriate domain experts and verified knowledge bases.`);
+          } else {
+            queryInput.focus();
+          }
+        });
+        
+        queryInput.addEventListener('keypress', function(e) {
+          if (e.key === 'Enter') {
+            queryButton.click();
+          }
+        });
+      }
+    });
+  </script>
+</BaseLayout>
