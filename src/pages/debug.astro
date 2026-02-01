@@ -1,0 +1,36 @@
+﻿---
+import { getCollection } from 'astro:content';
+
+const allDocs = await getCollection('docs');
+const introDoc = allDocs.find(doc => doc.id.includes('intro'));
+---
+
+<html>
+<head><title>Debug</title></head>
+<body>
+    <h1>Debug: Available Docs</h1>
+    <p>Total docs: {allDocs.length}</p>
+    
+    <h2>All Documents:</h2>
+    <ul>
+    {allDocs.map(doc => (
+        <li>
+            <strong>ID:</strong> {doc.id}<br/>
+            <strong>Slug:</strong> {doc.slug}<br/>
+            <strong>Title:</strong> {doc.data.title}<br/>
+            <hr/>
+        </li>
+    ))}
+    </ul>
+    
+    <h2>Intro Document:</h2>
+    {introDoc ? (
+        <div>
+            <p>Found intro: {introDoc.id}</p>
+            <pre>{JSON.stringify(introDoc, null, 2)}</pre>
+        </div>
+    ) : (
+        <p>Intro NOT FOUND!</p>
+    )}
+</body>
+</html>
