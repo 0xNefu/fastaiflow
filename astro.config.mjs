@@ -1,11 +1,53 @@
-﻿import { defineConfig } from "astro/config";
-import react from "@astrojs/react";
-import tailwindcss from "@tailwindcss/vite";
+﻿import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: "https://ai.txchya.com",
-  integrations: [react()],
-  output: "static",
+  site: 'https://ai.txchya.com',
+  integrations: [
+    starlight({
+      title: 'Txchya Documentation',
+      description: 'How Txchya works: architecture, usage, and transparency.',
+      customCss: ['./src/styles/docs.css'],
+      sidebar: [
+        {
+          label: 'Getting Started',
+          items: [
+            { label: 'Introduction', slug: 'getting-started/intro' },
+            { label: 'Quick Start', slug: 'getting-started/quick-start' },
+          ]
+        },
+        {
+          label: 'Understanding Txchya',
+          items: [
+            { label: 'Architecture', slug: 'understanding/architecture' },
+            { label: 'Knowledge Bases', slug: 'understanding/knowledge-bases' },
+            { label: 'Decision Routing', slug: 'understanding/routing' },
+          ]
+        },
+        {
+          label: 'Using Txchya',
+          items: [
+            { label: 'Effective Prompts', slug: 'usage/prompts' },
+            { label: 'Domain Guides', slug: 'usage/domains' },
+            { label: 'Best Practices', slug: 'usage/best-practices' },
+          ]
+        },
+        {
+          label: 'Transparency',
+          items: [
+            { label: 'Data Sources', slug: 'transparency/sources' },
+            { label: 'Methodology', slug: 'transparency/methodology' },
+            { label: 'Limitations', slug: 'transparency/limitations' },
+          ]
+        }
+      ],
+      socialLinks: [
+        { icon: 'github', href: 'https://github.com/0xNefu/TxchyaAI' },
+        { icon: 'twitter', href: 'https://twitter.com/txchyaai' },
+      ],
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
