@@ -1,5 +1,5 @@
 ﻿---
-// src/pages/index.astro - With transparent header over hero
+// src/pages/index.astro - With scroll-aware header and back-to-top button
 import BaseLayout from '../layouts/Base.astro';
 ---
 
@@ -502,7 +502,7 @@ import BaseLayout from '../layouts/Base.astro';
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 5rem 0;
+      padding: 5rem 0 8rem; /* Extra bottom padding for back-to-top button */
       background: var(--light-bg);
     }
     
@@ -593,6 +593,7 @@ import BaseLayout from '../layouts/Base.astro';
       backdrop-filter: blur(20px) !important;
       border: 1px solid rgba(255, 255, 255, 0.2) !important;
       color: white !important;
+      transition: all 0.3s ease !important;
     }
     
     html.dark .floating-header {
@@ -620,6 +621,51 @@ import BaseLayout from '../layouts/Base.astro';
     
     .theme-toggle:hover {
       background: rgba(255, 255, 255, 0.25) !important;
+    }
+    
+    /* Header hide on scroll */
+    .floating-header.hidden {
+      transform: translateY(-100%) !important;
+      opacity: 0 !important;
+    }
+    
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+      transition: all 0.3s ease;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      z-index: 1000;
+    }
+    
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    
+    .back-to-top:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+    }
+    
+    .back-to-top:active {
+      transform: translateY(-2px);
     }
     
     /* Responsive fixes */
@@ -693,6 +739,14 @@ import BaseLayout from '../layouts/Base.astro';
       .floating-header {
         min-width: 90% !important;
       }
+      
+      .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        font-size: 1.25rem;
+      }
     }
     
     @media (max-width: 480px) {
@@ -716,6 +770,14 @@ import BaseLayout from '../layouts/Base.astro';
       
       .floating-header {
         padding: 0.5rem 1rem !important;
+      }
+      
+      .back-to-top {
+        bottom: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
       }
     }
   </style>
@@ -929,10 +991,15 @@ import BaseLayout from '../layouts/Base.astro';
     </div>
   </div>
 
-  <!-- Typing Script -->
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    ↑
+  </button>
+
+  <!-- Enhanced Typing & Scroll Script -->
   <script>
-    // AI Typing Effect
     document.addEventListener('DOMContentLoaded', function() {
+      // ========== AI Typing Effect ==========
       const typingElement = document.getElementById('aiTyping');
       const messages = [
         "SYSTEM_INITIALIZED",
@@ -973,7 +1040,7 @@ import BaseLayout from '../layouts/Base.astro';
         setTimeout(type, 1000);
       }
       
-      // Query button handler
+      // ========== Query Button Handler ==========
       const queryButton = document.getElementById('aiSubmit');
       const queryInput = document.getElementById('aiInput');
       
@@ -981,7 +1048,6 @@ import BaseLayout from '../layouts/Base.astro';
         queryButton.addEventListener('click', function() {
           const query = queryInput.value.trim();
           if (query) {
-            // For now, just show alert - will connect to backend later
             alert(`Query received: "${query}"\n\nThis will be routed to the appropriate domain experts and verified knowledge bases.`);
           } else {
             queryInput.focus();
@@ -995,32 +1061,113 @@ import BaseLayout from '../layouts/Base.astro';
         });
       }
       
-      // Update header to be transparent when over hero
+      // ========== Scroll-Aware Header ==========
       const header = document.querySelector('.floating-header');
-      const heroSection = document.querySelector('.hero-section');
+      const backToTopBtn = document.getElementById('backToTop');
+      let lastScrollTop = 0;
+      let scrollThreshold = window.innerHeight * 0.02; // 2% of viewport
+      let scrollTimeout;
       
-      function updateHeaderStyle() {
-        if (header && heroSection) {
-          const heroRect = heroSection.getBoundingClientRect();
-          const headerRect = header.getBoundingClientRect();
-          
-          // If header is within hero section
-          if (headerRect.bottom < heroRect.bottom) {
-            header.style.background = 'rgba(255, 255, 255, 0.1)';
-            header.style.backdropFilter = 'blur(20px)';
-            header.style.border = '1px solid rgba(255, 255, 255, 0.2)';
+      function updateScrollUI() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const heroHeight = document.querySelector('.hero-section')?.offsetHeight || 0;
+        
+        // Hide/show header based on scroll direction (after 2% scroll)
+        if (scrollTop > scrollThreshold) {
+          if (scrollTop > lastScrollTop) {
+            // Scrolling DOWN - hide header
+            header?.classList.add('hidden');
           } else {
-            // Reset to normal when scrolling past hero
-            header.style.background = '';
-            header.style.backdropFilter = '';
-            header.style.border = '';
+            // Scrolling UP - show header
+            header?.classList.remove('hidden');
           }
+        } else {
+          // At top of page - always show header
+          header?.classList.remove('hidden');
+        }
+        
+        lastScrollTop = scrollTop;
+        
+        // Show/hide back to top button
+        if (scrollTop > 300) {
+          backToTopBtn?.classList.add('visible');
+        } else {
+          backToTopBtn?.classList.remove('visible');
+        }
+        
+        // Update header transparency when over hero
+        if (header && scrollTop < heroHeight) {
+          header.style.background = 'rgba(255, 255, 255, 0.1)';
+          header.style.backdropFilter = 'blur(20px)';
+          header.style.border = '1px solid rgba(255, 255, 255, 0.2)';
+        } else {
+          // When past hero section
+          header.style.background = '';
+          header.style.backdropFilter = '';
+          header.style.border = '';
         }
       }
       
-      // Check on scroll
-      window.addEventListener('scroll', updateHeaderStyle);
-      updateHeaderStyle(); // Initial check
+      // Throttle scroll events for performance
+      window.addEventListener('scroll', function() {
+        if (!scrollTimeout) {
+          scrollTimeout = setTimeout(function() {
+            scrollTimeout = null;
+            updateScrollUI();
+          }, 100); // Check every 100ms
+        }
+      });
+      
+      // Initial call
+      updateScrollUI();
+      
+      // ========== Back to Top Functionality ==========
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', function() {
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+          
+          // Show header when going back to top
+          setTimeout(() => {
+            header?.classList.remove('hidden');
+          }, 300);
+        });
+      }
+      
+      // ========== Touch/Mobile Support ==========
+      let touchStartY = 0;
+      let touchEndY = 0;
+      
+      document.addEventListener('touchstart', function(e) {
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      
+      document.addEventListener('touchmove', function(e) {
+        touchEndY = e.touches[0].clientY;
+        
+        // Quick check for header visibility on mobile
+        if (Math.abs(touchEndY - touchStartY) > 50) {
+          updateScrollUI();
+        }
+      }, { passive: true });
+      
+      // ========== Keyboard Navigation Support ==========
+      document.addEventListener('keydown', function(e) {
+        // Show header when user presses Page Up/Home
+        if (e.key === 'PageUp' || e.key === 'Home') {
+          setTimeout(() => {
+            header?.classList.remove('hidden');
+          }, 100);
+        }
+      });
+      
+      // ========== Reset on Window Resize ==========
+      window.addEventListener('resize', function() {
+        scrollThreshold = window.innerHeight * 0.02;
+        updateScrollUI();
+      });
     });
   </script>
 </BaseLayout>
