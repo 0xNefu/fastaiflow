@@ -1,0 +1,667 @@
+---
+// src/pages/contact.astro - FastAiFlow Contact & Lead Capture
+import BaseLayout from '../layouts/Base.astro';
+
+// Contact form data structure
+const contactMethods = [
+  {
+    icon: '📧',
+    title: 'Email',
+    details: 'dev@fastaiflow.com',
+    action: 'mailto:dev@fastaiflow.com',
+    description: 'For general inquiries'
+  },
+  {
+    icon: '📅',
+    title: 'Book a Call',
+    details: '15-min Strategy Session',
+    action: 'https://calendly.com/your-calendly', // Replace with your Calendly
+    description: 'Free automation audit'
+  },
+  {
+    icon: '💬',
+    title: 'Live Chat',
+    details: 'Coming Soon',
+    action: '#chat',
+    description: 'AI Assistant 24/7'
+  }
+];
+
+const serviceOptions = [
+  { value: 'workflow', label: 'AI Workflow Automation ($499/mo)', popular: true },
+  { value: 'chatbox', label: 'AI Business Chatbox ($299/mo)' },
+  { value: 'google', label: 'Google Business Setup ($299 one-time)' },
+  { value: 'audit', label: 'Free AI Automation Audit (15-min call)' },
+  { value: 'other', label: 'Other / Custom Project' }
+];
+---
+
+<BaseLayout title="Contact FastAiFlow | Start Your 2-Week AI Sprint">
+  <style>
+    /* Reuse all index page variables and base styles */
+    :root {
+      --primary-blue: #0066FF;
+      --primary-green: #10B981;
+      --primary-purple: #8B5CF6;
+      --accent-orange: #F59E0B;
+      --dark-bg: #111827;
+      --light-bg: #F9FAFB;
+      --card-bg: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #6B7280;
+      --text-muted: #9CA3AF;
+      --border-color: #E5E7EB;
+    }
+    
+    html.dark {
+      --light-bg: #111827;
+      --card-bg: #1F2937;
+      --text-primary: #F9FAFB;
+      --text-secondary: #D1D5DB;
+      --text-muted: #9CA3AF;
+      --border-color: #374151;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--light-bg);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    
+    /* Hero Section - Matching index */
+    .contact-hero {
+      position: relative;
+      width: 100%;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 0 4rem;
+      overflow: hidden;
+    }
+    
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, 
+        rgba(0, 102, 255, 0.1) 0%, 
+        rgba(16, 185, 129, 0.05) 100%);
+      z-index: 0;
+    }
+    
+    .grid-pattern {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 102, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 102, 255, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.5;
+    }
+    
+    html.dark .grid-pattern {
+      background-image: 
+        linear-gradient(rgba(0, 102, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 102, 255, 0.1) 1px, transparent 1px);
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 2rem;
+      text-align: center;
+    }
+    
+    .ai-typing {
+      font-family: 'Courier New', monospace;
+      color: var(--primary-blue);
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+    
+    .professional-title {
+      font-weight: 800;
+      font-size: clamp(3rem, 6vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    
+    .title-gradient {
+      background: linear-gradient(90deg, 
+        var(--primary-blue) 0%, 
+        var(--primary-green) 50%, 
+        var(--primary-purple) 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 8s ease infinite;
+    }
+    
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    .subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      line-height: 1.6;
+    }
+    
+    .guarantee-badge {
+      background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
+    
+    /* Contact Layout */
+    .contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+    
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+    
+    @media (max-width: 968px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Contact Methods */
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .method-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .method-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary-blue);
+      box-shadow: 0 10px 30px rgba(0, 102, 255, 0.1);
+    }
+    
+    .method-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, 
+        rgba(0, 102, 255, 0.15),
+        rgba(0, 102, 255, 0.05));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    
+    .method-content {
+      flex: 1;
+    }
+    
+    .method-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .method-details {
+      font-weight: 600;
+      color: var(--primary-blue);
+      margin-bottom: 0.25rem;
+    }
+    
+    .method-description {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+    
+    /* Form Styles */
+    .form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+    
+    html.dark .form-card {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .form-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    
+    .form-subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+    
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--card-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+    }
+    
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    .form-select option[value="workflow"] {
+      color: var(--primary-green);
+      font-weight: 600;
+    }
+    
+    .popular-badge {
+      background: var(--primary-green);
+      color: white;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      margin-left: 0.5rem;
+    }
+    
+    /* CTA Buttons */
+    .primary-cta {
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(0, 102, 255, 0.3);
+      width: 100%;
+    }
+    
+    .primary-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(0, 102, 255, 0.4);
+    }
+    
+    .primary-cta:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+    
+    /* Success Message */
+    .success-message {
+      background: linear-gradient(135deg, var(--primary-green), #059669);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 1.5rem;
+      display: none;
+    }
+    
+    .success-message.show {
+      display: block;
+      animation: slideUp 0.3s ease;
+    }
+    
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Trust Indicators */
+    .trust-indicators {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border-color);
+    }
+    
+    .trust-item {
+      text-align: center;
+    }
+    
+    .trust-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      line-height: 1;
+    }
+    
+    .trust-label {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .contact-hero {
+        min-height: 60vh;
+        padding: 6rem 0 3rem;
+      }
+      
+      .professional-title {
+        font-size: 2.5rem;
+      }
+      
+      .subtitle {
+        font-size: 1.125rem;
+      }
+      
+      .contact-container {
+        padding: 0 1rem 4rem;
+      }
+      
+      .form-card {
+        padding: 2rem 1.5rem;
+      }
+      
+      .trust-indicators {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+    }
+  </style>
+
+  <div class="main-wrapper">
+    <!-- Hero Section -->
+    <section class="contact-hero">
+      <div class="hero-bg"></div>
+      <div class="grid-pattern"></div>
+      
+      <div class="hero-content">
+        <div class="ai-typing">CONTACT_FORM_INITIALIZED</div>
+        
+        <div class="guarantee-badge">
+          🚀 RESPONSE WITHIN 4 BUSINESS HOURS
+        </div>
+        
+        <h1 class="professional-title">
+          Start Your <span class="title-gradient">2-Week AI Sprint</span>
+        </h1>
+        
+        <p class="subtitle">
+          Get a custom AI workflow designed for your business in 14 days or less. 
+          Fill out this form and we'll schedule your free strategy session within 24 hours.
+        </p>
+      </div>
+    </section>
+    
+    <!-- Contact Form Section -->
+    <div class="contact-container">
+      <div class="contact-grid">
+        <!-- Contact Methods -->
+        <div>
+          <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 1.5rem; color: var(--text-primary);">
+            Quick Contact Options
+          </h2>
+          <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+            Choose the method that works best for you. We're here to help you automate.
+          </p>
+          
+          <div class="contact-methods">
+            {contactMethods.map((method) => (
+              <a 
+                href={method.action} 
+                class="method-card"
+                target={method.action.startsWith('http') ? '_blank' : '_self'}
+              >
+                <div class="method-icon">
+                  {method.icon}
+                </div>
+                <div class="method-content">
+                  <div class="method-title">{method.title}</div>
+                  <div class="method-details">{method.details}</div>
+                  <div class="method-description">{method.description}</div>
+                </div>
+              </a>
+            ))}
+          </div>
+          
+          <!-- Trust Indicators -->
+          <div class="trust-indicators">
+            <div class="trust-item">
+              <div class="trust-number">4h</div>
+              <div class="trust-label">Avg. Response Time</div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-number">50+</div>
+              <div class="trust-label">Businesses Automated</div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-number">100%</div>
+              <div class="trust-label">Satisfaction Guarantee</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <div class="form-card">
+          <h2 class="form-title">Get Your Free AI Audit</h2>
+          <p class="form-subtitle">
+            Tell us about your business and which service interests you. We'll follow up with a custom proposal.
+          </p>
+          
+          <form id="contactForm">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input 
+                type="text" 
+                class="form-input" 
+                placeholder="John Smith"
+                required
+              />
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Business Email *</label>
+              <input 
+                type="email" 
+                class="form-input" 
+                placeholder="john@yourbusiness.com"
+                required
+              />
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Company Name</label>
+              <input 
+                type="text" 
+                class="form-input" 
+                placeholder="Your Business LLC"
+              />
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Which service are you interested in? *</label>
+              <select class="form-select" required>
+                <option value="">Select an option...</option>
+                {serviceOptions.map((option) => (
+                  <option value={option.value}>
+                    {option.label}
+                    {option.popular && <span class="popular-badge">POPULAR</span>}
+                  </option>
+                ))}
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Tell us about your current workflow challenges *</label>
+              <textarea 
+                class="form-textarea" 
+                placeholder="Example: We spend 10 hours/week manually processing customer orders. Looking to automate this with AI..."
+                required
+              ></textarea>
+            </div>
+            
+            <button type="submit" class="primary-cta" id="submitBtn">
+              🚀 Send & Schedule Free Strategy Call
+            </button>
+            
+            <p style="text-align: center; color: var(--text-secondary); font-size: 0.875rem; margin-top: 1rem;">
+              By submitting, you agree to our 2-week deployment guarantee terms.
+            </p>
+          </form>
+          
+          <!-- Success Message -->
+          <div class="success-message" id="successMessage">
+            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">✅ Message Sent!</div>
+            <div>Thank you! We've received your inquiry and will contact you within 4 business hours.</div>
+            <div style="margin-top: 1rem; font-size: 0.875rem; opacity: 0.9;">
+              Check your email for the meeting invitation.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script for Form Handling -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('contactForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const successMessage = document.getElementById('successMessage');
+      
+      if (form) {
+        form.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          
+          // Get form data
+          const formData = new FormData(form);
+          const data = Object.fromEntries(formData.entries());
+          
+          // Show loading state
+          const originalText = submitBtn.textContent;
+          submitBtn.textContent = 'Sending...';
+          submitBtn.disabled = true;
+          
+          try {
+            // For now, simulate API call - Replace with actual backend integration
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            
+            // Show success message
+            successMessage.classList.add('show');
+            form.reset();
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Log data (in production, send to your backend)
+            console.log('Contact form submitted:', data);
+            
+            // Here you would typically:
+            // 1. Send to your API endpoint
+            // 2. Trigger email notification
+            // 3. Add to your CRM (Notion, Airtable, etc.)
+            // 4. Create calendar event
+            
+          } catch (error) {
+            console.error('Error submitting form:', error);
+            alert('There was an error submitting the form. Please try again or email us directly.');
+          } finally {
+            // Reset button
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+            
+            // Hide success message after 8 seconds
+            setTimeout(() => {
+              successMessage.classList.remove('show');
+            }, 8000);
+          }
+        });
+      }
+      
+      // Pre-fill form with URL parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const serviceParam = urlParams.get('service');
+      const planParam = urlParams.get('plan');
+      
+      if (serviceParam) {
+        const serviceSelect = document.querySelector('select[name="service"]');
+        if (serviceSelect) {
+          serviceSelect.value = serviceParam;
+        }
+      }
+      
+      if (planParam) {
+        const messageTextarea = document.querySelector('textarea');
+        if (messageTextarea) {
+          messageTextarea.value = `I'm interested in the ${planParam === 'audit' ? 'Free AI Automation Audit' : planParam}. Please schedule my strategy call.`;
+        }
+      }
+    });
+  </script>
+</BaseLayout>

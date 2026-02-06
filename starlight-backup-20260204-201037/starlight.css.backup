@@ -1,0 +1,39 @@
+﻿/* FastAiFlow custom styles for Starlight */
+
+/* Override Starlight theme colors */
+:root {
+  --sl-color-primary: #0066FF; /* Fast Blue */
+  --sl-color-accent: #10B981;  /* Flow Green */
+}
+
+/* Custom header styling */
+.site-title {
+  font-weight: 900;
+  background: linear-gradient(90deg, #0066FF, #10B981);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom sidebar styling */
+.sidebar {
+  border-right: 1px solid var(--sl-color-gray-5);
+}
+
+/* Make code blocks match FastAiFlow theme */
+pre[class*='language-'],
+code[class*='language-'] {
+  background: var(--sl-color-gray-7);
+}
+
+/* Add 48-hour guarantee badge styling */
+.badge-48 {
+  background: linear-gradient(135deg, #10B981, #0066FF);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-block;
+  margin-left: 0.5rem;
+}

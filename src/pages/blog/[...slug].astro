@@ -1,0 +1,102 @@
+---
+// src/pages/blog/[...slug].astro
+import BaseLayout from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const blogPosts = await getCollection('blog');
+  
+  return blogPosts.map(post => ({
+    // FIX: Pass the string directly. Astro handles the rest spread [...] automatically.
+    params: { slug: post.slug }, 
+    props: { post }
+  }));
+}
+
+// Get the post data from props (much faster than re-fetching by ID)
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+// Get related posts
+const allPosts = await getCollection('blog');
+const relatedPosts = allPosts
+  .filter(p => 
+    p.data.category === post.data.category && 
+    p.slug !== post.slug
+  )
+  .slice(0, 3);
+---
+
+<BaseLayout title={`${post.data.title} | FastAiFlow Blog`}>
+  <style>
+    /* ... your existing styles ... */
+    .blog-post { max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    .post-header { margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-color); }
+    
+    /* Using your brand variables from the Base layout */
+    .post-category {
+      display: inline-block;
+      background: var(--accent-gradient);
+      color: white;
+      padding: 0.5rem 1.25rem;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+      text-transform: capitalize;
+    }
+    
+    .post-title { font-size: 3rem; font-weight: 800; line-height: 1.1; margin-bottom: 1rem; color: var(--text-primary); }
+    .post-content { font-size: 1.125rem; line-height: 1.8; color: var(--text-primary); }
+    
+    /* Ensure markdown content inherits theme colors */
+    .post-content :global(h2) { font-size: 2rem; margin: 2.5rem 0 1rem; color: var(--text-primary); }
+    .post-content :global(p) { margin-bottom: 1.5rem; }
+    
+    .related-card {
+      display: block; 
+      background: var(--bg-secondary); 
+      border: 1px solid var(--border-color); 
+      border-radius: 12px; 
+      padding: 1.5rem; 
+      text-decoration: none; 
+      color: inherit; 
+      transition: 0.3s;
+    }
+    .related-card:hover { border-color: var(--primary-blue); transform: translateY(-3px); }
+  </style>
+
+  <article class="blog-post">
+    <header class="post-header">
+      <span class="post-category">{post.data.category.replace('-', ' ')}</span>
+      <h1 class="post-title">{post.data.title}</h1>
+      <p style="font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+        {post.data.description}
+      </p>
+      
+      <div class="post-meta" style="display: flex; gap: 1.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+        <span>By {post.data.author}</span>
+        <span>{new Date(post.data.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+      </div>
+    </header>
+    
+    <div class="post-content">
+      <Content />
+    </div>
+    
+    {relatedPosts.length > 0 && (
+      <section class="related-posts" style="margin-top: 4rem; border-top: 1px solid var(--border-color); padding-top: 2rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;">More in {post.data.category.replace('-', ' ')}</h2>
+        <div class="related-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+          {relatedPosts.map(related => (
+            <a href={`/blog/${related.slug}`} class="related-card">
+              <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem;">{related.data.title}</h3>
+              <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">{related.data.description}</p>
+              <span style="color: var(--primary-blue); font-size: 0.875rem; font-weight: 600;">Read →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

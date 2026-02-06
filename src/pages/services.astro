@@ -1,0 +1,1160 @@
+---
+// src/pages/services.astro - FastAiFlow Services (Value-Based Pricing Edition)
+import BaseLayout from '../layouts/Base.astro';
+---
+
+<BaseLayout title="Our Services | FastAiFlow - Strategic AI Automation">
+  <style>
+    /* Import and extend the main theme */
+    :root {
+      --primary-blue: #0066FF;
+      --primary-green: #10B981;
+      --primary-purple: #8B5CF6;
+      --accent-orange: #F59E0B;
+      --light-bg: #F9FAFB;
+      --card-bg: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #6B7280;
+      --border-color: #E5E7EB;
+    }
+    
+    html.dark {
+      --light-bg: #111827;
+      --card-bg: #1F2937;
+      --text-primary: #F9FAFB;
+      --text-secondary: #D1D5DB;
+      --border-color: #374151;
+    }
+    
+    .services-page {
+      padding-top: 100px;
+      min-height: 100vh;
+      background: var(--light-bg);
+    }
+    
+    /* Page Header */
+    .page-header {
+      text-align: center;
+      padding: 4rem 2rem 3rem;
+      background: linear-gradient(135deg, 
+        rgba(0, 102, 255, 0.05) 0%, 
+        rgba(16, 185, 129, 0.03) 100%);
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .page-title {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, 
+        var(--primary-blue) 0%, 
+        var(--primary-green) 50%, 
+        var(--primary-purple) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+    
+    .page-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    
+    /* Service Sections */
+    .service-section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .service-section:nth-child(even) {
+      background: color-mix(in srgb, var(--primary-blue) 3%, transparent);
+    }
+    
+    .service-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .service-icon-large {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, 
+        rgba(0, 102, 255, 0.15),
+        rgba(0, 102, 255, 0.05));
+      color: var(--primary-blue);
+    }
+    
+    .service-title-large {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    
+    .service-tagline {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+    }
+    
+    /* Content Layout */
+    .service-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    
+    @media (max-width: 968px) {
+      .service-content {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Strategic Approach Card */
+    .strategic-approach {
+      background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(16, 185, 129, 0.1));
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin: 2rem 0 3rem;
+      border: 1px solid var(--border-color);
+    }
+    
+    .strategic-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      color: var(--primary-blue);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .strategic-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    
+    .strategic-step {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-color);
+    }
+    
+    html.dark .strategic-step {
+      background: rgba(31, 41, 55, 0.7);
+    }
+    
+    .strategic-step-number {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    
+    /* Problem/Solution Cards */
+    .problem-card, .solution-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 2.5rem;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+    
+    html.dark .problem-card,
+    html.dark .solution-card {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .problem-card {
+      border-left: 5px solid var(--accent-orange);
+    }
+    
+    .solution-card {
+      border-left: 5px solid var(--primary-green);
+    }
+    
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+    }
+    
+    .problem-list, .benefit-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .problem-list li, .benefit-list li {
+      padding: 0.75rem 0;
+      color: var(--text-primary);
+      display: flex;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .problem-list li:last-child,
+    .benefit-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .problem-list li::before {
+      content: '⚠️';
+      margin-right: 12px;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    
+    .benefit-list li::before {
+      content: '✓';
+      color: var(--primary-green);
+      margin-right: 12px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    
+    /* How It Works */
+    .how-it-works {
+      margin-top: 3rem;
+    }
+    
+    .how-it-works h3 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      color: var(--text-primary);
+    }
+    
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    
+    .step {
+      text-align: center;
+      padding: 2rem;
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .step-number {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin: 0 auto 1rem;
+    }
+    
+    /* Pricing & CTA */
+    .pricing-cta {
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+      color: white;
+      border-radius: 20px;
+      padding: 3rem;
+      margin-top: 4rem;
+      text-align: center;
+    }
+    
+    .pricing-cta h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    
+    .price-range {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin: 1.5rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .price-from {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      margin-right: 0.5rem;
+    }
+    
+    .price-dash {
+      opacity: 0.7;
+    }
+    
+    .price-period {
+      font-size: 1.25rem;
+      opacity: 0.9;
+    }
+    
+    .price-note {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      padding: 1.2rem 3rem;
+      background: white;
+      color: var(--primary-blue);
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      margin-top: 1rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* ROI Calculator */
+    .roi-calculator {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin: 3rem 0;
+      border: 2px solid var(--primary-green);
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15);
+    }
+    
+    .roi-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      color: var(--primary-green);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .roi-example {
+      background: rgba(16, 185, 129, 0.1);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    
+    .roi-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .roi-row:last-child {
+      border-bottom: none;
+      font-weight: 700;
+      color: var(--primary-green);
+    }
+    
+    /* Maintenance Services */
+    .maintenance-services {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin: 3rem 0;
+      border: 2px solid var(--primary-purple);
+    }
+    
+    .maintenance-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      color: var(--primary-purple);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .maintenance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    
+    .maintenance-tier {
+      background: rgba(139, 92, 246, 0.1);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-color);
+    }
+    
+    .tier-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+    
+    .tier-price {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary-purple);
+      margin-bottom: 1rem;
+    }
+    
+    /* Premium Approach Box */
+    .premium-approach {
+      background: rgba(245, 158, 11, 0.1);
+      border-left: 4px solid var(--accent-orange);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 0 0 3rem 0;
+    }
+    
+    .premium-title {
+      color: var(--accent-orange);
+      margin-top: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    
+    /* Google Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .stat {
+      text-align: center;
+      padding: 1.5rem;
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary-green);
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+    
+    /* FAQ Section */
+    .faq-section {
+      max-width: 1200px;
+      margin: 5rem auto;
+      padding: 0 2rem;
+    }
+    
+    .faq-section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 3rem;
+      color: var(--text-primary);
+    }
+    
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+    
+    .faq-item {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--border-color);
+    }
+    
+    .faq-question {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+    
+    .faq-answer {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    
+    /* Package Options */
+    .package-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    
+    .package {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 2.5rem;
+      border: 1px solid var(--border-color);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .package:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 102, 255, 0.1);
+    }
+    
+    .package.popular {
+      border: 2px solid var(--primary-green);
+      position: relative;
+    }
+    
+    .package.popular::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary-green);
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    
+    .package-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+    
+    .package-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin: 1rem 0;
+    }
+    
+    .package-features {
+      list-style: none;
+      padding: 0;
+      margin: 2rem 0;
+      text-align: left;
+    }
+    
+    .package-features li {
+      padding: 0.5rem 0;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+    }
+    
+    .package-features li::before {
+      content: '✓';
+      color: var(--primary-green);
+      margin-right: 10px;
+      font-weight: bold;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .page-header {
+        padding: 3rem 1.5rem 2rem;
+      }
+      
+      .service-section {
+        padding: 3rem 1.5rem;
+      }
+      
+      .service-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+      
+      .service-title-large {
+        font-size: 2rem;
+      }
+      
+      .strategic-steps {
+        grid-template-columns: 1fr;
+      }
+      
+      .pricing-cta {
+        padding: 2rem 1.5rem;
+      }
+      
+      .price-range {
+        font-size: 2rem;
+      }
+      
+      .package-options {
+        grid-template-columns: 1fr;
+      }
+      
+      .maintenance-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <div class="services-page">
+    <!-- Page Header -->
+    <section class="page-header">
+      <h1 class="page-title">Strategic AI Solutions</h1>
+      <p class="page-subtitle">
+        We don't just build automation - we create measurable ROI. Our value-based pricing ensures you only pay for the real business results we deliver.
+      </p>
+    </section>
+
+    <!-- AI Workflow Automation -->
+    <section class="service-section" id="ai-workflow">
+      <div class="service-header">
+        <div class="service-icon-large">⚡</div>
+        <div>
+          <h2 class="service-title-large">AI Workflow Automation</h2>
+          <p class="service-tagline">Our flagship service - Strategic automation that delivers measurable ROI</p>
+        </div>
+      </div>
+
+      <!-- CLEAR PRICING CARDS FIRST -->
+      <div class="package-options" style="margin-top: 0;">
+        <div class="package">
+          <h3 class="package-title">Starter Workflow</h3>
+          <div class="package-price">$750</div>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+            Perfect for first automation
+          </p>
+          <ul class="package-features">
+            <li>1 simple automation workflow</li>
+            <li>Basic integration with 2-3 apps</li>
+            <li>Up to 10 hours saved weekly</li>
+            <li>Email support</li>
+            <li>30-day implementation</li>
+          </ul>
+          <a href="/contact?service=workflow-starter" class="cta-button" style="padding: 1rem 2rem; margin-top: 1.5rem;">
+            Get Starter Quote
+          </a>
+        </div>
+        
+        <div class="package popular">
+          <h3 class="package-title">Business Automation</h3>
+          <div class="package-price">$1,250</div>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+            Most popular choice
+          </p>
+          <ul class="package-features">
+            <li>1 complex automation workflow</li>
+            <li>Integration with 4-6 business apps</li>
+            <li>15-25 hours saved weekly</li>
+            <li>Priority phone & email support</li>
+            <li>2-week guaranteed delivery</li>
+            <li>Monthly optimization sessions</li>
+          </ul>
+          <a href="/contact?service=workflow-business" class="cta-button" style="padding: 1rem 2rem; margin-top: 1.5rem; background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));">
+            🚀 Start 2-Week Sprint
+          </a>
+        </div>
+        
+        <div class="package">
+          <h3 class="package-title">Enterprise Suite</h3>
+          <div class="package-price">$2,000+</div>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+            For growing businesses
+          </p>
+          <ul class="package-features">
+            <li>Multiple connected workflows</li>
+            <li>Custom AI model integration</li>
+            <li>25-40+ hours saved weekly</li>
+            <li>24/7 premium support</li>
+            <li>Custom implementation timeline</li>
+            <li>Quarterly strategy reviews</li>
+          </ul>
+          <a href="/contact?service=workflow-enterprise" class="cta-button" style="padding: 1rem 2rem; margin-top: 1.5rem;">
+            Schedule Enterprise Demo
+          </a>
+        </div>
+      </div>
+
+      <!-- THEN the Strategic Explanation -->
+      <div class="strategic-approach" style="margin-top: 3rem;">
+        <h3 class="strategic-title">🎯 Why Our Pricing is Different</h3>
+        <p style="margin: 0.5rem 0; color: var(--text-primary);">
+          Unlike agencies that charge arbitrary hourly rates, we align our pricing with the <strong>real value we create for your business</strong>.
+        </p>
+        <p style="margin: 0.5rem 0; color: var(--text-primary);">
+          <strong>Our formula:</strong> We calculate exactly how much money we're saving your business, then charge approximately 10% of that value.
+        </p>
+        
+        <div class="strategic-steps">
+          <div class="strategic-step">
+            <div class="strategic-step-number">1</div>
+            <h4 style="margin: 0 0 0.5rem; color: var(--text-primary);">Deep Business Interview</h4>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.95rem;">
+              We understand your business, goals, and current workflow challenges
+            </p>
+          </div>
+          
+          <div class="strategic-step">
+            <div class="strategic-step-number">2</div>
+            <h4 style="margin: 0 0 0.5rem; color: var(--text-primary);">Manual Workflow Mapping</h4>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.95rem;">
+              We map out: How it happens, triggers, who does it, time spent, tools involved
+            </p>
+          </div>
+          
+          <div class="strategic-step">
+            <div class="strategic-step-number">3</div>
+            <h4 style="margin: 0 0 0.5rem; color: var(--text-primary);">Value Calculation</h4>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.95rem;">
+              We calculate exactly how much money the workflow costs your business
+            </p>
+          </div>
+          
+          <div class="strategic-step">
+            <div class="strategic-step-number">4</div>
+            <h4 style="margin: 0 0 0.5rem; color: var(--text-primary);">10% Value Pricing</h4>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.95rem;">
+              We charge ~10% of the annual savings we create for your business
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROI Calculator -->
+      <div class="roi-calculator">
+        <h3 class="roi-title">💰 ROI Example</h3>
+        <p style="margin: 0 0 1rem; color: var(--text-primary);">
+          Here's how our value-based pricing works in practice:
+        </p>
+        
+        <div class="roi-example">
+          <div class="roi-row">
+            <span>Current manual process time:</span>
+            <strong>20 hours/week</strong>
+          </div>
+          <div class="roi-row">
+            <span>Employee cost (at $30/hour):</span>
+            <strong>$600/week</strong>
+          </div>
+          <div class="roi-row">
+            <span>Annual manual cost:</span>
+            <strong>$31,200/year</strong>
+          </div>
+          <div class="roi-row">
+            <span>Our automation solution:</span>
+            <strong>Reduces to 2 hours/week</strong>
+          </div>
+          <div class="roi-row">
+            <span>Annual savings created:</span>
+            <strong>$28,080/year</strong>
+          </div>
+          <div class="roi-row">
+            <span>Our 10% value-based fee:</span>
+            <strong>$2,808 one-time</strong>
+          </div>
+          <div class="roi-row">
+            <span>Your net savings year 1:</span>
+            <strong style="color: var(--primary-green);">$25,272</strong>
+          </div>
+        </div>
+        
+        <p style="margin: 1.5rem 0 0; color: var(--text-primary); font-style: italic;">
+          <strong>Result:</strong> You save $25,272 in year 1 alone, and the system continues saving you money every year thereafter.
+        </p>
+      </div>
+
+      <div class="service-content">
+        <div class="problem-card">
+          <h3 class="card-title">The Cost of Manual Processes</h3>
+          <ul class="problem-list">
+            <li>Employees wasting 15-20 hours weekly on repetitive tasks</li>
+            <li>Data errors causing customer complaints and revenue loss</li>
+            <li>Slow process handoffs delaying customer response times</li>
+            <li>Inability to scale without proportional staffing increases</li>
+            <li>Process inconsistencies affecting quality and compliance</li>
+          </ul>
+        </div>
+
+        <div class="solution-card">
+          <h3 class="card-title">Our Strategic AI Solution</h3>
+          <ul class="benefit-list">
+            <li><strong>Automate 15-40 hours</strong> of weekly manual work per workflow</li>
+            <li><strong>Eliminate data errors</strong> with intelligent validation systems</li>
+            <li><strong>24/7 automated execution</strong> with real-time monitoring</li>
+            <li><strong>Scale operations 3-5x</strong> without additional hiring</li>
+            <li><strong>Guaranteed ROI</strong> with our value-based pricing model</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Maintenance Services -->
+      <div class="maintenance-services">
+        <h3 class="maintenance-title">🔧 Ongoing Optimization & Maintenance</h3>
+        <p style="margin: 0 0 1rem; color: var(--text-primary);">
+          After deployment, we offer ongoing optimization services to continuously improve your AI systems:
+        </p>
+        
+        <div class="maintenance-grid">
+          <div class="maintenance-tier">
+            <div class="tier-name">Basic Monitoring</div>
+            <div class="tier-price">$200-$500/month</div>
+            <ul class="package-features" style="margin: 1rem 0;">
+              <li>System health monitoring</li>
+              <li>Basic performance reports</li>
+              <li>Email support</li>
+              <li>Monthly optimization review</li>
+            </ul>
+          </div>
+          
+          <div class="maintenance-tier">
+            <div class="tier-name">Advanced Optimization</div>
+            <div class="tier-price">$500-$1,200/month</div>
+            <ul class="package-features" style="margin: 1rem 0;">
+              <li>Performance optimization</li>
+              <li>AI model retraining</li>
+              <li>Priority phone support</li>
+              <li>Weekly performance reviews</li>
+              <li>Integration updates</li>
+            </ul>
+          </div>
+          
+          <div class="maintenance-tier">
+            <div class="tier-name">Enterprise Management</div>
+            <div class="tier-price">$1,200-$1,500/month</div>
+            <ul class="package-features" style="margin: 1rem 0;">
+              <li>Full system management</li>
+              <li>Custom AI model development</li>
+              <li>24/7 emergency support</li>
+              <li>Quarterly strategy sessions</li>
+              <li>Expansion project planning</li>
+            </ul>
+          </div>
+        </div>
+        
+        <p style="margin: 1.5rem 0 0; color: var(--text-primary); font-style: italic;">
+          <strong>Perfect for:</strong> Businesses with heavy AI system usage that need continuous optimization, or companies planning expansion projects.
+        </p>
+      </div>
+
+      <div class="pricing-cta">
+        <h3>Ready for Strategic Automation?</h3>
+        <p>Get a custom ROI analysis and see exactly how much we can save your business</p>
+        <div class="price-range">
+          <span class="price-from">Value-based pricing at</span>~10%<span class="price-period">of annual savings</span>
+        </div>
+        <a href="/contact?service=workflow-analysis" class="cta-button">
+          📊 Get Free ROI Analysis
+        </a>
+        <p class="price-note">
+          Most businesses see 5-10x ROI in the first year with our strategic automation
+        </p>
+      </div>
+    </section>
+
+    <!-- AI Business Chatbox -->
+    <section class="service-section" id="ai-chatbox">
+      <div class="service-header">
+        <div class="service-icon-large">💬</div>
+        <div>
+          <h2 class="service-title-large">AI Business Chatbox</h2>
+          <p class="service-tagline">Enterprise-grade ownership, not subscription lock-in</p>
+        </div>
+      </div>
+
+      <!-- Premium Approach Explanation -->
+      <div class="premium-approach">
+        <h4 class="premium-title">💡 Our Premium Ownership Model</h4>
+        <p style="margin: 0.5rem 0; color: var(--text-primary);">
+          Unlike cheap monthly chatbots, we provide <strong>enterprise-grade one-time setup</strong>.
+          You get a fully custom AI chatbox that you own and control, with no ongoing fees unless you want maintenance support.
+        </p>
+        <p style="margin: 0.5rem 0; color: var(--text-primary);">
+          <strong>Perfect for:</strong> Businesses who value quality without subscription lock-in, or developers who want complete ownership of their AI infrastructure.
+        </p>
+      </div>
+
+      <div class="service-content">
+        <div class="problem-card">
+          <h3 class="card-title">The Subscription Chatbot Trap</h3>
+          <ul class="problem-list">
+            <li>Monthly fees that continue forever with no ownership</li>
+            <li>Generic templates with limited customization options</li>
+            <li>Vendor lock-in where you can't move or modify your AI</li>
+            <li>Missing 35%+ of high-quality leads after business hours</li>
+            <li>Inconsistent brand voice and superficial training</li>
+          </ul>
+        </div>
+
+        <div class="solution-card">
+          <h3 class="card-title">Our Premium Ownership Advantage</h3>
+          <ul class="benefit-list">
+            <li><strong>One-time professional setup</strong> - you own it forever</li>
+            <li>Custom-trained exclusively on your proprietary business data</li>
+            <li>Complete control - host anywhere, modify anytime</li>
+            <li>Intelligent lead scoring and auto-booking integration</li>
+            <li>24/7 instant responses with enterprise-grade reliability</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="how-it-works">
+        <h3>Enterprise-Grade Capabilities</h3>
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-number">🏗️</div>
+            <h4>Professional Architecture</h4>
+            <p>Custom AI model built for your specific business needs</p>
+          </div>
+          <div class="step">
+            <div class="step-number">🎯</div>
+            <h4>Intelligent Lead Qualification</h4>
+            <p>Scores and prioritizes leads based on conversion likelihood</p>
+          </div>
+          <div class="step">
+            <div class="step-number">📁</div>
+            <h4>Complete Data Ownership</h4>
+            <p>You own all training data, models, and conversation history</p>
+          </div>
+          <div class="step">
+            <div class="step-number">🔧</div>
+            <h4>Flexible Maintenance</h4>
+            <p>Self-manage or choose from our vetted maintenance partners</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pricing-cta">
+        <h3>Own Your AI Chatbox - No Monthly Fees</h3>
+        <p>Professional one-time setup with complete ownership</p>
+        <div class="price-range">
+          <span class="price-from">From</span>$1,500<span class="price-dash">-</span>$2,500+
+        </div>
+        
+        <!-- Optional Maintenance -->
+        <div style="background: rgba(255, 255, 255, 0.15); padding: 1rem; border-radius: 8px; margin: 1.5rem 0;">
+          <p style="margin: 0.5rem 0; font-style: italic;">
+            ⚡ <strong>Optional Maintenance:</strong> $200-$500/month depending on usage and complexity
+          </p>
+          <p style="margin: 0; font-size: 0.95rem; opacity: 0.9;">
+            Includes monitoring, updates, retraining, and support
+          </p>
+        </div>
+        
+        <a href="/contact?service=chatbox-premium" class="cta-button">
+          💬 Request Premium Quote
+        </a>
+        <p class="price-note">
+          Includes: Custom training • Complete ownership • Website integration • 2-week setup
+        </p>
+      </div>
+    </section>
+
+    <!-- Google Business Setup -->
+    <section class="service-section" id="google-business">
+      <div class="service-header">
+        <div class="service-icon-large">📱</div>
+        <div>
+          <h2 class="service-title-large">Google Business Profile Setup</h2>
+          <p class="service-tagline">Dominate local search and attract nearby customers</p>
+        </div>
+      </div>
+
+      <div class="service-content">
+        <div class="problem-card">
+          <h3 class="card-title">The Local Search Visibility Crisis</h3>
+          <ul class="problem-list">
+            <li>Not appearing in critical "near me" searches</li>
+            <li>Incomplete or inaccurate business information online</li>
+            <li>Losing 70%+ of local customers to competitors</li>
+            <li>Missing from Google Maps search results</li>
+            <li>No strategy for managing and leveraging reviews</li>
+          </ul>
+        </div>
+
+        <div class="solution-card">
+          <h3 class="card-title">Our Complete Google Business Solution</h3>
+          <ul class="benefit-list">
+            <li>Dominant position in local "near me" searches</li>
+            <li>Professional, conversion-optimized business profile</li>
+            <li>AI-powered review management and response system</li>
+            <li>Advanced local SEO for maximum visibility</li>
+            <li>Stand out with professional photos and regular posts</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-number">46%</div>
+          <div class="stat-label">of Google searches have local intent</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">5x</div>
+          <div class="stat-label">more likely to be visited with complete profile</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">88%</div>
+          <div class="stat-label">trust online reviews as personal recommendations</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">70%</div>
+          <div class="stat-label">click to visit store or call after local search</div>
+        </div>
+      </div>
+
+      <div class="how-it-works">
+        <h3>Complete Setup Includes</h3>
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-number">✅</div>
+            <h4>Professional Profile Creation</h4>
+            <p>Complete Google Business Profile setup and verification</p>
+          </div>
+          <div class="step">
+            <div class="step-number">📈</div>
+            <h4>Advanced Local SEO</h4>
+            <p>Optimization for maximum local search visibility</p>
+          </div>
+          <div class="step">
+            <div class="step-number">⭐</div>
+            <h4>AI Review Management</h4>
+            <p>Intelligent review response and reputation management</p>
+          </div>
+          <div class="step">
+            <div class="step-number">📸</div>
+            <h4>Professional Content Setup</h4>
+            <p>Photos, posts, and regular business updates</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pricing-cta">
+        <h3>Get Found by Local Customers</h3>
+        <p>Complete Google Business setup with AI review management - $300 one-time</p>
+        <div class="price-range">
+          $300<span class="price-period">one-time setup</span>
+        </div>
+        <a href="/contact?service=google" class="cta-button">
+          📱 Start Local Dominance
+        </a>
+        <p class="price-note">
+          Includes: Full setup • SEO optimization • AI review responder • 30-day support
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3 class="faq-question">How does your 10% value-based pricing work?</h3>
+          <p class="faq-answer">
+            First, we analyze your current manual workflow costs. We calculate exactly how much money it costs your business annually (employee time, errors, delays). Then we charge approximately 10% of the annual savings we'll create. If we save you $30,000/year, our fee is around $3,000.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">What happens after the initial setup?</h3>
+          <p class="faq-answer">
+            We offer tiered maintenance packages ($200-$1,500/month) for ongoing optimization, monitoring, and improvement. This is optional but recommended for businesses with heavy AI usage. We continuously tighten and improve your AI systems over time.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">Do you handle expansion projects?</h3>
+          <p class="faq-answer">
+            Absolutely! We work as long-term strategic partners. Once we understand your business, we can help plan and implement expansion projects, additional workflows, and scale your AI systems as you grow.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">Why $1,500-$2,500 one-time for chatbox?</h3>
+          <p class="faq-answer">
+            We provide <strong>enterprise-grade ownership</strong>, not cheap subscriptions. You own the AI model, training data, and can host it anywhere. No vendor lock-in. The ROI comes from capturing leads 24/7 and owning valuable IP.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">What's included in maintenance packages?</h3>
+          <p class="faq-answer">
+            Monitoring, performance optimization, AI model retraining, integration updates, support, and continuous improvement. Higher tiers include strategic planning for expansion projects and custom AI development.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">What's your 2-week guarantee?</h3>
+          <p class="faq-answer">
+            We guarantee delivery of your AI solution within 14 days from project start, or we'll refund 50% of the project fee. This applies to Workflow Automation and Chatbox setup services. Google Business setup is typically completed in 3-5 days.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Smooth scrolling for anchor links
+    document.addEventListener('DOMContentLoaded', function() {
+      // Update nav link active state
+      const currentPath = window.location.pathname;
+      if (currentPath === '/services') {
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '/services') {
+            link.classList.add('active');
+          }
+        });
+      }
+      
+      // Smooth scroll to anchors
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 100,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    });
+  </script>
+</BaseLayout>

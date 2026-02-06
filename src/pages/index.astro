@@ -1,34 +1,33 @@
-﻿---
-// src/pages/index.astro - With scroll-aware header and back-to-top button
+---
+// src/pages/index.astro - FastAiFlow Conversion Site
 import BaseLayout from '../layouts/Base.astro';
 ---
 
-<BaseLayout title="TXCHYA | Decision Intelligence Layer">
-  <!-- Clean, professional styles with CSS variables -->
+<BaseLayout title="FastAiFlow | AI Workflows in 2 Weeks">
   <style>
     :root {
-      --primary-blue: #2563eb;
-      --primary-purple: #7c3aed;
-      --primary-pink: #db2777;
-      --dark-bg: #0f172a;
-      --light-bg: #f8fafc;
+      --primary-blue: #0066FF;
+      --primary-green: #10B981;
+      --primary-purple: #8B5CF6;
+      --accent-orange: #F59E0B;
+      --dark-bg: #111827;
+      --light-bg: #F9FAFB;
       --card-bg: #ffffff;
-      --text-primary: #1e293b;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --border-color: #e2e8f0;
+      --text-primary: #111827;
+      --text-secondary: #6B7280;
+      --text-muted: #9CA3AF;
+      --border-color: #E5E7EB;
     }
     
     html.dark {
-      --light-bg: #0f172a;
-      --card-bg: #1e293b;
-      --text-primary: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --border-color: #334155;
+      --light-bg: #111827;
+      --card-bg: #1F2937;
+      --text-primary: #F9FAFB;
+      --text-secondary: #D1D5DB;
+      --text-muted: #9CA3AF;
+      --border-color: #374151;
     }
     
-    /* Reset for centering */
     * {
       box-sizing: border-box;
     }
@@ -49,7 +48,7 @@ import BaseLayout from '../layouts/Base.astro';
       margin: 0 auto;
     }
     
-    /* Hero Section with Background Image - EXTENDS TO HEADER */
+    /* Hero Section */
     .hero-section {
       position: relative;
       width: 100%;
@@ -60,9 +59,10 @@ import BaseLayout from '../layouts/Base.astro';
       justify-content: center;
       padding: 0 0 5rem;
       overflow: hidden;
+      background-color: #000;
     }
     
-    /* Hero Background Image - COVERS ENTIRE AREA */
+    /* Hero Background - DUAL THEME SUPPORT */
     .hero-bg {
       position: absolute;
       top: 0;
@@ -71,27 +71,71 @@ import BaseLayout from '../layouts/Base.astro';
       bottom: 0;
       width: 100%;
       height: 100%;
-      background-image: url('/hero99.jpg');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      opacity: 0.7; /* 70% opacity */
       z-index: 0;
-      filter: saturate(0.8);
     }
     
-    /* Dark mode overlay for hero background */
-    html.dark .hero-bg-overlay {
+    .hero-bg::before {
+      content: '';
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(15, 23, 42, 0.5); /* Semi-transparent dark overlay */
-      z-index: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(17, 24, 39, 0.7),
+        rgba(17, 24, 39, 0.7)
+      );
+      z-index: 1;
     }
     
-    /* Grid Pattern Overlay */
+    .hero-bg-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.5s ease;
+    }
+    
+    /* Default light mode image */
+    .hero-bg-img.light {
+      opacity: 1;
+    }
+    
+    html.dark .hero-bg-img.light {
+      opacity: 0;
+    }
+    
+    /* Dark mode image - will be shown when dark mode is active */
+    .hero-bg-img.dark {
+      opacity: 0;
+    }
+    
+    html.dark .hero-bg-img.dark {
+      opacity: 1;
+    }
+    
+    /* Handle system preferences */
+    @media (prefers-color-scheme: dark) {
+      .hero-bg-img.light {
+        opacity: 0;
+      }
+      .hero-bg-img.dark {
+        opacity: 1;
+      }
+      
+      /* Override if user manually sets light mode */
+      :root:not(.dark) .hero-bg-img.light {
+        opacity: 1;
+      }
+      :root:not(.dark) .hero-bg-img.dark {
+        opacity: 0;
+      }
+    }
+    
+    /* Animated grid pattern */
     .grid-pattern {
       position: absolute;
       top: 0;
@@ -101,8 +145,8 @@ import BaseLayout from '../layouts/Base.astro';
       width: 100%;
       height: 100%;
       background-image: 
-        linear-gradient(rgba(37, 99, 235, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
       background-size: 40px 40px;
       z-index: 1;
       opacity: 0.5;
@@ -110,42 +154,36 @@ import BaseLayout from '../layouts/Base.astro';
     
     html.dark .grid-pattern {
       background-image: 
-        linear-gradient(rgba(96, 165, 250, 0.1) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(96, 165, 250, 0.1) 1px, transparent 1px);
+        linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
     }
     
-    /* Content container inside hero */
+    /* Content container */
     .hero-content {
       position: relative;
-      z-index: 2; /* Above the background */
+      z-index: 2;
       width: 100%;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 6rem 2rem 2rem; /* Extra top padding for header */
+      padding: 6rem 2rem 2rem;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
     
-    /* Professional AI Typing */
+    /* FastAiFlow Typing */
     .ai-typing {
       font-family: 'Courier New', monospace;
-      color: var(--primary-blue);
+      color: var(--primary-green) !important; /* Made green for visibility on image */
       font-size: 1.1rem;
       font-weight: 500;
       letter-spacing: 0.5px;
-      margin-bottom: 3rem;
+      margin-bottom: 2rem;
       min-height: 1.2em;
-      border-right: 2px solid var(--primary-blue);
+      border-right: 2px solid var(--primary-green);
       padding-right: 3px;
       text-align: center;
       opacity: 0.9;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-    }
-    
-    html.dark .ai-typing {
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-      color: #60a5fa; /* Brighter blue for dark mode */
     }
     
     .cursor {
@@ -157,20 +195,23 @@ import BaseLayout from '../layouts/Base.astro';
       50% { opacity: 0.3; }
     }
     
-    /* Professional Gradient Title */
+    /* Main Title */
     .professional-title {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 800;
       font-size: clamp(3.5rem, 8vw, 5rem);
       line-height: 1.1;
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
       text-align: center;
       width: 100%;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      color: #FFFFFF;
     }
     
     .title-gradient {
-      background: linear-gradient(90deg, var(--primary-blue), var(--primary-purple));
+      background: linear-gradient(90deg, 
+        #FFFFFF 0%, 
+        var(--primary-blue) 50%, 
+        var(--primary-green) 100%);
       background-size: 200% 200%;
       -webkit-background-clip: text;
       background-clip: text;
@@ -186,447 +227,346 @@ import BaseLayout from '../layouts/Base.astro';
     
     /* Subtitle */
     .subtitle {
-      font-size: 1.25rem;
-      color: white;
+      font-size: 1.5rem;
+      color: #FFFFFF !important; /* Forced white for background readability */
       line-height: 1.6;
-      max-width: 600px;
+      max-width: 700px;
       margin: 0 auto 3rem;
       text-align: center;
       padding: 0 1rem;
       font-weight: 500;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-      opacity: 0.95;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
     }
     
-    html.dark .subtitle {
-      color: #f1f5f9;
-    }
-    
-    /* AI Input Interface */
-    .ai-interface {
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 20px;
-      padding: 2.5rem;
-      margin: 2rem auto 4rem;
-      box-shadow: 
-        0 25px 50px rgba(0, 0, 0, 0.15),
-        0 1px 3px rgba(0, 0, 0, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      width: 100%;
-      max-width: 700px;
-      transition: all 0.3s ease;
-      backdrop-filter: blur(20px);
-    }
-    
-    html.dark .ai-interface {
-      background: rgba(30, 41, 59, 0.9);
-      box-shadow: 
-        0 25px 50px rgba(0, 0, 0, 0.3),
-        0 1px 3px rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    
-    .ai-input-container {
-      display: flex;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      width: 100%;
-    }
-    
-    .ai-input {
-      flex: 1;
-      padding: 1rem 1.5rem;
-      border: 2px solid rgba(37, 99, 235, 0.2);
-      border-radius: 12px;
+    /* 2-Week Guarantee Badge */
+    .guarantee-badge {
+      background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      font-weight: 700;
       font-size: 1rem;
-      font-family: 'Inter', sans-serif;
-      transition: all 0.2s ease;
-      width: 100%;
-      box-sizing: border-box;
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
     }
     
-    html.dark .ai-input {
-      background: rgba(15, 23, 42, 0.7);
-      border-color: rgba(96, 165, 250, 0.3);
-      color: #f1f5f9;
+    .guarantee-badge::before {
+      content: '🚀';
+      margin-right: 8px;
+      font-size: 1.2rem;
     }
     
-    .ai-input:focus {
-      outline: none;
-      border-color: var(--primary-blue);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
-      background: white;
+    /* CTA Buttons */
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin: 2rem 0 4rem;
     }
     
-    html.dark .ai-input:focus {
-      border-color: #60a5fa;
-      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3);
-      background: rgba(15, 23, 42, 0.9);
-    }
-    
-    .ai-input::placeholder {
-      color: var(--text-muted);
-    }
-    
-    html.dark .ai-input::placeholder {
-      color: #94a3b8;
-    }
-    
-    .ai-submit {
-      padding: 1rem 2rem;
-      background: linear-gradient(90deg, var(--primary-blue), var(--primary-purple));
+    .primary-cta {
+      padding: 1.2rem 2.5rem;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
       color: white;
       border: none;
       border-radius: 12px;
-      font-weight: 600;
-      font-size: 1rem;
+      font-weight: 700;
+      font-size: 1.1rem;
       cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(0, 102, 255, 0.3);
     }
     
-    .ai-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+    .primary-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(0, 102, 255, 0.4);
     }
     
-    .ai-disclaimer {
+    .secondary-cta {
+      padding: 1.2rem 2.5rem;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(5px);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .secondary-cta:hover {
+      background: #FFFFFF;
+      color: var(--primary-blue);
+      transform: translateY(-3px);
+    }
+    
+    /* Founding Client Offer */
+    .founding-offer {
+      background: linear-gradient(135deg, #F59E0B, #F97316);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-top: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    
+    /* Blog Section */
+    .blog-section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    
+    .blog-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+    
+    .blog-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary-blue);
+      box-shadow: 0 15px 40px rgba(0, 102, 255, 0.1);
+    }
+    
+    html.dark .blog-card {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .blog-category {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+      color: white;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    
+    .blog-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+    
+    .blog-excerpt {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
       font-size: 0.875rem;
       color: var(--text-muted);
-      text-align: center;
-      padding: 1rem;
-      background: rgba(248, 250, 252, 0.8);
-      border-radius: 10px;
-      border-left: 4px solid var(--primary-blue);
-      width: 100%;
-      box-sizing: border-box;
-      backdrop-filter: blur(10px);
     }
     
-    html.dark .ai-disclaimer {
-      background: rgba(30, 41, 59, 0.8);
-      color: #cbd5e1;
-    }
-    
-    /* Domains Grid */
-    .domains-section {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 4rem;
-      position: relative;
-      z-index: 2;
-    }
-    
-    .domains-grid {
+    /* Services Grid */
+    .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 4rem auto;
+      max-width: 1200px;
+      width: 100%;
+      padding: 0 1rem;
+    }
+    
+    .service-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-decoration: none;
+      border: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+    
+    html.dark .service-card {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .service-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary-blue);
+      box-shadow: 0 20px 40px rgba(0, 102, 255, 0.15);
+    }
+    
+    .service-card.popular::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--primary-green);
+      color: white;
+      padding: 0.5rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-bottom-left-radius: 12px;
+    }
+    
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, 
+        rgba(0, 102, 255, 0.15),
+        rgba(0, 102, 255, 0.05));
+      color: var(--primary-blue);
+    }
+    
+    .service-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+    
+    .service-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 1.5rem;
+    }
+    
+    .service-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 2rem 0;
+    }
+    
+    .service-features li {
+      padding: 0.5rem 0;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+    }
+    
+    .service-features li::before {
+      content: '✓';
+      color: var(--primary-green);
+      margin-right: 10px;
+      font-weight: bold;
+    }
+    
+    /* Strategic Pricing Badge */
+    .strategic-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #F59E0B, #F97316);
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* How It Works */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
       margin: 3rem auto;
       max-width: 1200px;
       width: 100%;
       padding: 0 1rem;
     }
     
-    .domain-card {
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 16px;
-      padding: 2rem;
-      text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      box-sizing: border-box;
-      backdrop-filter: blur(20px);
-      box-shadow: 
-        0 15px 35px rgba(0, 0, 0, 0.1),
-        0 1px 3px rgba(0, 0, 0, 0.1);
-    }
-    
-    html.dark .domain-card {
-      background: rgba(30, 41, 59, 0.9);
-      box-shadow: 
-        0 15px 35px rgba(0, 0, 0, 0.3),
-        0 1px 3px rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    
-    .domain-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--primary-blue), var(--primary-purple));
-      transform: scaleX(0);
-      transition: transform 0.3s ease;
-    }
-    
-    .domain-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--primary-blue);
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
-    }
-    
-    html.dark .domain-card:hover {
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
-    }
-    
-    .domain-card:hover::before {
-      transform: scaleX(1);
-    }
-    
-    .domain-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
-      background: linear-gradient(135deg, 
-        rgba(37, 99, 235, 0.15),
-        rgba(37, 99, 235, 0.05)
-      );
-      color: var(--primary-blue);
-      backdrop-filter: blur(5px);
-    }
-    
-    html.dark .domain-icon {
-      background: linear-gradient(135deg, 
-        rgba(96, 165, 250, 0.2),
-        rgba(96, 165, 250, 0.1)
-      );
-      color: #60a5fa;
-    }
-    
-    .domain-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 0.75rem;
-    }
-    
-    html.dark .domain-title {
-      color: #f1f5f9;
-    }
-    
-    .domain-desc {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-    
-    html.dark .domain-desc {
-      color: #cbd5e1;
-    }
-    
-    /* Rest of the page (after hero) */
-    .page-content {
-      background: var(--light-bg);
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      padding-top: 5rem;
-    }
-    
-    /* How It Works Section */
-    .how-it-works {
-      background: var(--light-bg);
-      color: var(--text-primary);
-      padding: 5rem 0;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    
-    html.dark .how-it-works {
-      background: var(--light-bg);
-    }
-    
-    .how-it-works .container {
-      max-width: 1200px;
-      width: 100%;
-      padding: 0 2rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    
-    .process-steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 2rem;
-      margin-top: 3rem;
-      max-width: 1200px;
-      width: 100%;
-    }
-    
     .process-step {
       text-align: center;
       padding: 2rem;
-      background: color-mix(in srgb, currentColor 5%, transparent);
+      background: color-mix(in srgb, var(--primary-blue) 5%, transparent);
       border-radius: 16px;
       border: 1px solid var(--border-color);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
     }
     
     .step-number {
-      display: inline-block;
-      width: 40px;
-      height: 40px;
+      width: 50px;
+      height: 50px;
       background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
       color: white;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 1.2rem;
       margin: 0 auto 1.5rem;
     }
     
-    /* Trust Indicators */
-    .trust-section {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 5rem 0 8rem; /* Extra bottom padding for back-to-top button */
-      background: var(--light-bg);
-    }
-    
-    .trust-indicators {
+    /* Case Studies */
+    .case-studies {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 2rem;
       margin: 3rem auto;
       max-width: 1200px;
       width: 100%;
-      padding: 0 2rem;
+      padding: 0 1rem;
     }
     
-    .trust-item {
-      text-align: center;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .case-study {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--border-color);
     }
     
-    .trust-number {
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: var(--primary-blue);
-      margin-bottom: 0.5rem;
-    }
-    
-    .trust-label {
+    .case-study h4 {
+      color: var(--primary-green);
+      margin: 0 0 1rem 0;
       font-size: 0.9rem;
-      color: var(--text-secondary);
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
     
-    /* Container utilities */
-    .container {
+    /* Lead Magnet */
+    .lead-magnet {
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+      color: white;
+      border-radius: 20px;
+      padding: 3rem;
+      margin: 4rem auto;
+      max-width: 1000px;
       width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    
-    .section {
-      padding: 5rem 0;
-      width: 100%;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    
-    .text-center {
       text-align: center;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    
-    /* Section Headers */
-    .section-header {
-      font-size: 2.5rem;
-      font-weight: 800;
-      margin-bottom: 1rem;
-      text-align: center;
-      width: 100%;
-      color: var(--text-primary);
-    }
-    
-    .section-subtitle {
-      font-size: 1.125rem;
-      opacity: 0.9;
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 3rem;
-      color: var(--text-secondary);
-      padding: 0 1rem;
-    }
-    
-    /* Header overrides for transparent effect */
-    .floating-header {
-      background: rgba(255, 255, 255, 0.1) !important;
-      backdrop-filter: blur(20px) !important;
-      border: 1px solid rgba(255, 255, 255, 0.2) !important;
-      color: white !important;
-      transition: all 0.3s ease !important;
-    }
-    
-    html.dark .floating-header {
-      background: rgba(15, 23, 42, 0.3) !important;
-      border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    }
-    
-    .brand-name, .social-link {
-      color: white !important;
-    }
-    
-    html.dark .brand-name, html.dark .social-link {
-      color: #f1f5f9 !important;
-    }
-    
-    .social-link:hover {
-      background: rgba(255, 255, 255, 0.2) !important;
-    }
-    
-    .theme-toggle {
-      background: rgba(255, 255, 255, 0.15) !important;
-      border: 1px solid rgba(255, 255, 255, 0.3) !important;
-      color: white !important;
-    }
-    
-    .theme-toggle:hover {
-      background: rgba(255, 255, 255, 0.25) !important;
-    }
-    
-    /* Header hide on scroll */
-    .floating-header.hidden {
-      transform: translateY(-100%) !important;
-      opacity: 0 !important;
     }
     
     /* Back to Top Button */
@@ -645,7 +585,7 @@ import BaseLayout from '../layouts/Base.astro';
       align-items: center;
       justify-content: center;
       font-size: 1.5rem;
-      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+      box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
       transition: all 0.3s ease;
       opacity: 0;
       visibility: hidden;
@@ -661,352 +601,321 @@ import BaseLayout from '../layouts/Base.astro';
     
     .back-to-top:hover {
       transform: translateY(-5px);
-      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 8px 25px rgba(0, 102, 255, 0.4);
     }
     
-    .back-to-top:active {
-      transform: translateY(-2px);
-    }
-    
-    /* Responsive fixes */
+    /* Responsive */
     @media (max-width: 768px) {
       .hero-section {
         min-height: 90vh;
         padding: 0 0 3rem;
       }
       
-      .hero-content {
-        padding: 5rem 1.5rem 1rem;
-      }
-      
-      .container {
-        padding: 0 1.5rem;
-      }
-      
       .professional-title {
         font-size: 2.5rem;
-        padding: 0 1rem;
       }
       
-      .ai-interface {
-        padding: 1.5rem;
-        margin: 1rem auto 3rem;
-        width: calc(100% - 2rem);
-      }
-      
-      .ai-input-container {
-        flex-direction: column;
-      }
-      
-      .ai-submit {
-        width: 100%;
-      }
-      
-      .section {
-        padding: 3rem 0;
-      }
-      
-      .domains-grid {
-        grid-template-columns: 1fr;
-        width: 100%;
-        padding: 0 1rem;
-      }
-      
-      .process-steps {
-        grid-template-columns: 1fr;
-        padding: 0 1rem;
-      }
-      
-      .trust-indicators {
-        grid-template-columns: repeat(2, 1fr);
-        padding: 0 1rem;
-        gap: 1.5rem;
-      }
-      
-      .how-it-works .container {
-        padding: 0 1rem;
-      }
-      
-      .section-header {
-        font-size: 2rem;
-        padding: 0 1rem;
-      }
-      
-      .section-subtitle {
-        padding: 0 1rem;
-      }
-      
-      .floating-header {
-        min-width: 90% !important;
-      }
-      
-      .back-to-top {
-        bottom: 20px;
-        right: 20px;
-        width: 45px;
-        height: 45px;
+      .subtitle {
         font-size: 1.25rem;
       }
-    }
-    
-    @media (max-width: 480px) {
-      .trust-indicators {
-        grid-template-columns: 1fr;
+      
+      .cta-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
       }
       
-      .ai-interface {
-        padding: 1.25rem;
-        margin: 1rem auto 2rem;
-        width: calc(100% - 1rem);
+      .primary-cta,
+      .secondary-cta {
+        width: 100%;
+        text-align: center;
       }
       
-      .professional-title {
-        font-size: 2rem;
-      }
-      
-      .hero-section {
-        min-height: 80vh;
-      }
-      
-      .floating-header {
-        padding: 0.5rem 1rem !important;
-      }
-      
-      .back-to-top {
-        bottom: 15px;
-        right: 15px;
-        width: 40px;
-        height: 40px;
-        font-size: 1.1rem;
-      }
+      .blog-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .case-studies { grid-template-columns: 1fr; }
     }
   </style>
 
-  <!-- Professional Background -->
   <div class="main-wrapper">
-    <!-- Hero Section with Background Image - EXTENDS TO HEADER -->
     <section class="hero-section">
-      <!-- Background Image with 70% opacity - COVERS ENTIRE AREA -->
-      <div class="hero-bg"></div>
-      <!-- Dark mode overlay -->
-      <div class="hero-bg-overlay"></div>
-      <!-- Grid pattern overlay -->
+      <!-- Hero Background with Dual Theme Support -->
+      <div class="hero-bg">
+        <!-- Light mode image -->
+        <img 
+          src="/og-imagelight.jpg" 
+          alt="FastAiFlow AI Automation - Light Theme" 
+          class="hero-bg-img light"
+        />
+        <!-- Dark mode image -->
+        <img 
+          src="/og-imagedark.jpg" 
+          alt="FastAiFlow AI Automation - Dark Theme" 
+          class="hero-bg-img dark"
+        />
+      </div>
       <div class="grid-pattern"></div>
       
       <div class="hero-content">
-        <!-- AI Typing Terminal -->
         <div class="ai-typing" id="aiTyping"></div>
         
-        <!-- Main Title -->
-        <h1 class="professional-title">
-          <span class="title-gradient">TXCHYA</span>
-        </h1>
-        
-        <!-- Subtitle -->
-        <p class="subtitle">
-          A purpose built intelligence layer that connects you to verified knowledge 
-          and real world experts for life critical decisions.
-        </p>
-        
-        <!-- AI Input Interface - FLOATING OVER HERO BACKGROUND -->
-        <div class="ai-interface">
-          <h3 style="text-align: center; margin-bottom: 2rem; color: var(--text-primary);">
-            What do you need help with right now?
-          </h3>
-          
-          <div class="ai-input-container">
-            <input 
-              type="text" 
-              class="ai-input" 
-              placeholder="Example: I need a trustworthy roofing company in Florida..."
-              id="aiInput"
-            >
-            <button class="ai-submit" id="aiSubmit">
-              Ask Txchya
-            </button>
-          </div>
-          
-          <div class="ai-disclaimer">
-            <strong>Transparency note:</strong> I'll help you find the right solution based on verified data. 
-            I don't replace professionals. All recommendations are justified and alternatives are shown.
-          </div>
+        <div class="guarantee-badge">
+          🚀 2-WEEK DEPLOYMENT GUARANTEE
         </div>
         
-        <!-- Domains Grid -->
-        <div class="domains-section">
-          <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 2rem; color: white; text-align: center; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);">
-            Life Critical Databases
-          </h2>
-          <p style="color: rgba(255, 255, 255, 0.9); max-width: 600px; margin: 0 auto 3rem; text-align: center; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);">
-            Verified knowledge nodes for decisions that matter
-          </p>
-          
-          <div class="domains-grid">
-            <!-- Legal & Claims -->
-            <a href="/legal" class="domain-card">
-              <div class="domain-icon">⚖️</div>
-              <h3 class="domain-title">Legal & Claims</h3>
-              <p class="domain-desc">
-                Navigate legal complexities with verified guidance and vetted attorney connections.
-              </p>
-            </a>
-            
-            <!-- Home & Property -->
-            <a href="/home" class="domain-card">
-              <div class="domain-icon">🏠</div>
-              <h3 class="domain-title">Home & Property</h3>
-              <p class="domain-desc">
-                Find trustworthy contractors, evaluate services, and make informed property decisions.
-              </p>
-            </a>
-            
-            <!-- Money & Crypto -->
-            <a href="/finance" class="domain-card">
-              <div class="domain-icon">💰</div>
-              <h3 class="domain-title">Money & Crypto</h3>
-              <p class="domain-desc">
-                Financial guidance, DeFi strategies, and vetted service providers you can trust.
-              </p>
-            </a>
-            
-            <!-- Business & Work -->
-            <a href="/business" class="domain-card">
-              <div class="domain-icon">💼</div>
-              <h3 class="domain-title">Business & Work</h3>
-              <p class="domain-desc">
-                Business formation, contract review, and professional service recommendations.
-              </p>
-            </a>
-            
-            <!-- Health Navigation -->
-            <a href="/health" class="domain-card">
-              <div class="domain-icon">🏥</div>
-              <h3 class="domain-title">Health Navigation</h3>
-              <p class="domain-desc">
-                Understand healthcare options, insurance, and find qualified medical professionals.
-              </p>
-            </a>
-            
-            <!-- Technology & Security -->
-            <a href="/tech" class="domain-card">
-              <div class="domain-icon">🔐</div>
-              <h3 class="domain-title">Technology & Security</h3>
-              <p class="domain-desc">
-                Cybersecurity, software decisions, and technology implementation guidance.
-              </p>
-            </a>
-          </div>
+        <h1 class="professional-title">
+          <span class="title-gradient">FastAiFlow</span>
+        </h1>
+        
+        <p class="subtitle">
+          Strategic AI automation that delivers measurable ROI. We align our pricing with the <strong>real value we create</strong> for your business.
+        </p>
+        
+        <div class="cta-buttons">
+          <button class="primary-cta" onclick="location.href='/contact?plan=audit'">
+            🚀 Start Your 2-Week Sprint
+          </button>
+          <button class="secondary-cta" onclick="location.href='/services'">
+            View Strategic Services
+          </button>
+        </div>
+        
+        <div class="founding-offer">
+          🎯 FOUNDING CLIENT OFFER: First 10 clients get 50% off for 3 months + Free Google Business Setup
         </div>
       </div>
     </section>
     
-    <!-- Rest of the page content -->
-    <div class="page-content">
-      <!-- How It Works Section -->
-      <section class="how-it-works">
-        <div class="container">
-          <h2 class="section-header">
-            How Txchya AI Works
+    <div style="background: var(--light-bg); position: relative; z-index: 10;">
+      <section class="blog-section">
+        <div style="text-align: center; margin-bottom: 3rem;">
+          <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-primary);">
+            AI Education & Insights
           </h2>
-          <p class="section-subtitle">
-            Not an oracle. Infrastructure for better decisions.
+          <p style="color: var(--text-secondary); font-size: 1.125rem; max-width: 700px; margin: 0 auto;">
+            Learn how strategic AI automation can transform your business before making investment decisions.
           </p>
+        </div>
+        
+        <div class="blog-grid">
+          <a href="/blog/ai-agents-business" class="blog-card">
+            <div class="blog-category">AI Agents</div>
+            <h3 class="blog-title">How AI Agents Save Businesses 25+ Hours Weekly</h3>
+            <p class="blog-excerpt">Discover how custom AI agents automate complex workflows that traditionally require manual intervention...</p>
+            <div class="blog-meta">
+              <span>15 min read</span>
+              <span>•</span>
+              <span>Case Study</span>
+            </div>
+          </a>
           
-          <div class="process-steps">
-            <div class="process-step">
-              <div class="step-number">1</div>
-              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Understand Intent</h3>
-              <p style="opacity: 0.9; font-size: 0.95rem; color: var(--text-secondary);">
-                Clarify what you actually need, filter noise, identify the right domain and risk level.
-              </p>
+          <a href="/blog/ai-productivity-tools" class="blog-card">
+            <div class="blog-category">Productivity</div>
+            <h3 class="blog-title">Top 5 AI Tools That 10x Business Productivity</h3>
+            <p class="blog-excerpt">We tested dozens of AI tools to find the ones that actually deliver measurable productivity gains for businesses...</p>
+            <div class="blog-meta">
+              <span>12 min read</span>
+              <span>•</span>
+              <span>Tools Review</span>
             </div>
-            
-            <div class="process-step">
-              <div class="step-number">2</div>
-              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Apply Verified Knowledge</h3>
-              <p style="opacity: 0.9; font-size: 0.95rem; color: var(--text-secondary);">
-                Pull from bounded, auditable data sources – not the open internet. No hallucinations.
-              </p>
+          </a>
+          
+          <a href="/blog/ai-marketing-sales" class="blog-card">
+            <div class="blog-category">Marketing & Sales</div>
+            <h3 class="blog-title">AI Chatboxes: How They Increased Conversions by 35%</h3>
+            <p class="blog-excerpt">Real case study showing how intelligent AI chatboxes capture leads 24/7 and significantly boost conversion rates...</p>
+            <div class="blog-meta">
+              <span>10 min read</span>
+              <span>•</span>
+              <span>Case Study</span>
             </div>
-            
-            <div class="process-step">
-              <div class="step-number">3</div>
-              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Guide to Action</h3>
-              <p style="opacity: 0.9; font-size: 0.95rem; color: var(--text-secondary);">
-                Provide clear options, explain tradeoffs, and connect you to vetted real-world solutions.
-              </p>
+          </a>
+
+          <a href="/blog/ai-implementation" class="blog-card">
+            <div class="blog-category">Implementation</div>
+            <h3 class="blog-title">The 2-Week AI Implementation Framework</h3>
+            <p class="blog-excerpt">Our proven methodology for going from manual processes to automated workflows in just 14 days or less...</p>
+            <div class="blog-meta">
+              <span>18 min read</span>
+              <span>•</span>
+              <span>Framework</span>
             </div>
+          </a>
+
+          <a href="/blog/hands-on-workflows" class="blog-card">
+            <div class="blog-category">Workflows</div>
+            <h3 class="blog-title">Hands-On: Building Your First AI Workflow</h3>
+            <p class="blog-excerpt">Step-by-step guide to identifying, designing, and implementing your first business automation workflow...</p>
+            <div class="blog-meta">
+              <span>20 min read</span>
+              <span>•</span>
+              <span>Tutorial</span>
+            </div>
+          </a>
+
+          <a href="/blog/value-based-pricing" class="blog-card">
+            <div class="blog-category">Strategy</div>
+            <h3 class="blog-title">Why We Charge 10% of Your Annual Savings</h3>
+            <p class="blog-excerpt">Our strategic pricing model aligns our success with yours. Learn how value-based pricing creates win-win partnerships...</p>
+            <div class="blog-meta">
+              <span>14 min read</span>
+              <span>•</span>
+              <span>Business Model</span>
+            </div>
+          </a>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+          <button class="secondary-cta" style="color: var(--primary-blue); border-color: var(--primary-blue);" onclick="location.href='/blog'">
+            View All Blog Posts →
+          </button>
+        </div>
+      </section>
+      
+      <section style="padding: 5rem 2rem; background: color-mix(in srgb, var(--primary-blue) 3%, transparent);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+          <div style="text-align: center; margin-bottom: 3rem;">
+            <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-primary);">
+              Strategic AI Services
+            </h2>
           </div>
           
-          <div style="text-align: center; margin-top: 4rem;">
-            <a href="/docs" style="display: inline-block; padding: 1rem 2rem; background: color-mix(in srgb, currentColor 10%, transparent); border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-primary); text-decoration: none; font-weight: 600; transition: all 0.2s ease;">
-              Read Our Transparency Docs →
-            </a>
+          <div class="services-grid">
+            <div class="service-card popular">
+              <div class="service-icon">⚡</div>
+              <div class="strategic-badge">Value-Based Pricing</div>
+              <h3 class="service-title">AI Workflow Automation</h3>
+              <div class="service-price">$750<span style="font-size: 1rem; color: var(--text-secondary);">starting</span></div>
+              <ul class="service-features">
+                <li>Strategic automation with guaranteed ROI</li>
+                <li>One-time payment, no monthly fees</li>
+                <li>2-week guaranteed delivery</li>
+                <li>Optional maintenance available</li>
+                <li>Learn more about our pricing model</li>
+              </ul>
+              <button class="primary-cta" style="width: 100%; padding: 1rem;" onclick="location.href='/services#ai-workflow'">
+                See Strategic Pricing →
+              </button>
+            </div>
+            
+            <div class="service-card">
+              <div class="service-icon">💬</div>
+              <h3 class="service-title">AI Business Chatbox</h3>
+              <div class="service-price">$1,500<span style="font-size: 1rem; color: var(--text-secondary);">starting</span></div>
+              <ul class="service-features">
+                <li>One-time professional setup</li>
+                <li>Complete ownership, no subscriptions</li>
+                <li>24/7 lead capture & qualification</li>
+                <li>Optional $200-$500/month maintenance</li>
+                <li>Custom-trained on your data</li>
+              </ul>
+              <button class="secondary-cta" style="width: 100%; padding: 1rem; color: var(--primary-blue); border-color: var(--primary-blue);" onclick="location.href='/services#ai-chatbox'">
+                Request Premium Quote →
+              </button>
+            </div>
+            
+            <div class="service-card">
+              <div class="service-icon">📱</div>
+              <h3 class="service-title">Google Business Setup</h3>
+              <div class="service-price">$300<span style="font-size: 1rem; color: var(--text-secondary);">one-time</span></div>
+              <ul class="service-features">
+                <li>Complete profile creation & SEO</li>
+                <li>AI-powered review management</li>
+                <li>Local search dominance strategy</li>
+                <li>Professional content setup</li>
+                <li>30-day support included</li>
+              </ul>
+              <button class="secondary-cta" style="width: 100%; padding: 1rem; color: var(--primary-blue); border-color: var(--primary-blue);" onclick="location.href='/services#google-business'">
+                Get Listed Now →
+              </button>
+            </div>
           </div>
         </div>
       </section>
       
-      <!-- Trust Indicators -->
-      <section class="trust-section">
-        <div class="container text-center">
-          <h2 class="section-header">
-            Built for Trust & Scale
+      <section style="padding: 5rem 2rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+          <h2 style="text-align: center; font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-primary);">
+            The 2-Week Process
           </h2>
-          
-          <div class="trust-indicators">
-            <div class="trust-item">
-              <div class="trust-number">0</div>
-              <div class="trust-label">Hallucinations</div>
-              <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
-                Bounded, verified data only
-              </p>
+          <div class="process-steps">
+            <div class="process-step">
+              <div class="step-number">1</div>
+              <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Week 1: Deep Discovery & Design</h3>
+              <p style="color: var(--text-secondary);">We analyze your workflows, calculate current costs, and design automation that delivers maximum ROI.</p>
             </div>
-            
-            <div class="trust-item">
-              <div class="trust-number">100M+</div>
-              <div class="trust-label">Designed Scale</div>
-              <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
-                Horizontal architecture
-              </p>
+            <div class="process-step">
+              <div class="step-number">2</div>
+              <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Week 2: Build, Test & Deploy</h3>
+              <p style="color: var(--text-secondary);">Our AI engineers build your custom solution with thorough testing and complete deployment.</p>
             </div>
-            
-            <div class="trust-item">
-              <div class="trust-number">10</div>
-              <div class="trust-label">Domain Nodes</div>
-              <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
-                Specialized knowledge banks
-              </p>
+            <div class="process-step">
+              <div class="step-number">3</div>
+              <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Ongoing: Optimization & Support</h3>
+              <p style="color: var(--text-secondary);">Optional maintenance packages for continuous improvement and expansion project planning.</p>
             </div>
-            
-            <div class="trust-item">
-              <div class="trust-number">100%</div>
-              <div class="trust-label">Transparency</div>
-              <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
-                Full disclosure methodology
-              </p>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding: 5rem 2rem; background: color-mix(in srgb, var(--primary-blue) 5%, transparent);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+          <h2 style="text-align: center; font-size: 2.5rem; font-weight: 800; margin-bottom: 3rem; color: var(--text-primary);">
+            Real Business Results
+          </h2>
+          <div class="case-studies">
+            <div class="case-study">
+              <h4>E-commerce Store</h4>
+              <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Automated Order Processing</h3>
+              <p style="color: var(--text-secondary);">Reduced manual order entry from 3 hours/day to 15 minutes with AI workflow.</p>
+              <div style="display: flex; gap: 2rem; margin-top: 1.5rem;">
+                <div><div style="font-size: 1.5rem; font-weight: 800; color: var(--primary-green);">$28,080</div><div style="font-size: 0.875rem; color: var(--text-secondary);">annual savings</div></div>
+                <div><div style="font-size: 1.5rem; font-weight: 800; color: var(--primary-blue);">14 days</div><div style="font-size: 0.875rem; color: var(--text-secondary);">implementation</div></div>
+              </div>
             </div>
+            <div class="case-study">
+              <h4>Local Service Business</h4>
+              <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Lead Qualification & Booking</h3>
+              <p style="color: var(--text-secondary);">AI chatbox qualified leads 24/7 and auto-booked appointments, increasing conversions by 35%.</p>
+              <div style="display: flex; gap: 2rem; margin-top: 1.5rem;">
+                <div><div style="font-size: 1.5rem; font-weight: 800; color: var(--primary-green);">35%</div><div style="font-size: 0.875rem; color: var(--text-secondary);">more bookings</div></div>
+                <div><div style="font-size: 1.5rem; font-weight: 800; color: var(--primary-blue);">24/7</div><div style="font-size: 0.875rem; color: var(--text-secondary);">lead capture</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding: 5rem 2rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+          <div class="lead-magnet">
+            <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem;">Get Our AI Automation Audit Framework</h2>
+            <p style="font-size: 1.25rem; opacity: 0.9; margin-bottom: 2rem;">Discover exactly how much you could save with strategic AI automation.</p>
+            <form style="max-width: 500px; margin: 0 auto;">
+              <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                <input type="email" placeholder="Your business email" style="flex: 1; padding: 1rem 1.5rem; border: none; border-radius: 8px; font-size: 1rem;" required />
+                <button type="submit" style="padding: 1rem 2rem; background: white; color: var(--primary-blue); border: none; border-radius: 8px; font-weight: 700; cursor: pointer;">Get Free Audit Kit →</button>
+              </div>
+            </form>
           </div>
         </div>
       </section>
     </div>
   </div>
 
-  <!-- Back to Top Button -->
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    ↑
-  </button>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
 
-  <!-- Enhanced Typing & Scroll Script -->
   <script>
     document.addEventListener('DOMContentLoaded', function() {
-      // ========== AI Typing Effect ==========
+      // AI Typing Effect
       const typingElement = document.getElementById('aiTyping');
       const messages = [
-        "SYSTEM_INITIALIZED",
-        "VERIFIED_KNOWLEDGE_LOADED",
-        "AWAITING_USER_QUERY",
-        "READY_TO_ROUTE",
-        "DOMAIN_EXPERTS_CONNECTED"
+        "STRATEGIC_AI_INITIALIZED",
+        "VALUE_BASED_PRICING_ACTIVE",
+        "ROI_CALCULATION_READY",
+        "WORKFLOW_AUDIT_QUEUED",
+        "FAST_AIFLOW_STRATEGIC"
       ];
       
       let messageIndex = 0;
@@ -1015,7 +924,6 @@ import BaseLayout from '../layouts/Base.astro';
       
       function type() {
         const currentMessage = messages[messageIndex];
-        
         if (isDeleting) {
           typingElement.textContent = currentMessage.substring(0, charIndex - 1);
           charIndex--;
@@ -1035,138 +943,19 @@ import BaseLayout from '../layouts/Base.astro';
           setTimeout(type, isDeleting ? 50 : 100);
         }
       }
-      
-      if (typingElement) {
-        setTimeout(type, 1000);
-      }
-      
-      // ========== Query Button Handler ==========
-      const queryButton = document.getElementById('aiSubmit');
-      const queryInput = document.getElementById('aiInput');
-      
-      if (queryButton && queryInput) {
-        queryButton.addEventListener('click', function() {
-          const query = queryInput.value.trim();
-          if (query) {
-            alert(`Query received: "${query}"\n\nThis will be routed to the appropriate domain experts and verified knowledge bases.`);
-          } else {
-            queryInput.focus();
-          }
-        });
-        
-        queryInput.addEventListener('keypress', function(e) {
-          if (e.key === 'Enter') {
-            queryButton.click();
-          }
-        });
-      }
-      
-      // ========== Scroll-Aware Header ==========
-      const header = document.querySelector('.floating-header');
+      if (typingElement) type();
+
+      // Back to top logic
       const backToTopBtn = document.getElementById('backToTop');
-      let lastScrollTop = 0;
-      let scrollThreshold = window.innerHeight * 0.02; // 2% of viewport
-      let scrollTimeout;
-      
-      function updateScrollUI() {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        const heroHeight = document.querySelector('.hero-section')?.offsetHeight || 0;
-        
-        // Hide/show header based on scroll direction (after 2% scroll)
-        if (scrollTop > scrollThreshold) {
-          if (scrollTop > lastScrollTop) {
-            // Scrolling DOWN - hide header
-            header?.classList.add('hidden');
-          } else {
-            // Scrolling UP - show header
-            header?.classList.remove('hidden');
-          }
+      window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+          backToTopBtn.classList.add('visible');
         } else {
-          // At top of page - always show header
-          header?.classList.remove('hidden');
-        }
-        
-        lastScrollTop = scrollTop;
-        
-        // Show/hide back to top button
-        if (scrollTop > 300) {
-          backToTopBtn?.classList.add('visible');
-        } else {
-          backToTopBtn?.classList.remove('visible');
-        }
-        
-        // Update header transparency when over hero
-        if (header && scrollTop < heroHeight) {
-          header.style.background = 'rgba(255, 255, 255, 0.1)';
-          header.style.backdropFilter = 'blur(20px)';
-          header.style.border = '1px solid rgba(255, 255, 255, 0.2)';
-        } else {
-          // When past hero section
-          header.style.background = '';
-          header.style.backdropFilter = '';
-          header.style.border = '';
-        }
-      }
-      
-      // Throttle scroll events for performance
-      window.addEventListener('scroll', function() {
-        if (!scrollTimeout) {
-          scrollTimeout = setTimeout(function() {
-            scrollTimeout = null;
-            updateScrollUI();
-          }, 100); // Check every 100ms
+          backToTopBtn.classList.remove('visible');
         }
       });
-      
-      // Initial call
-      updateScrollUI();
-      
-      // ========== Back to Top Functionality ==========
-      if (backToTopBtn) {
-        backToTopBtn.addEventListener('click', function() {
-          window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-          });
-          
-          // Show header when going back to top
-          setTimeout(() => {
-            header?.classList.remove('hidden');
-          }, 300);
-        });
-      }
-      
-      // ========== Touch/Mobile Support ==========
-      let touchStartY = 0;
-      let touchEndY = 0;
-      
-      document.addEventListener('touchstart', function(e) {
-        touchStartY = e.touches[0].clientY;
-      }, { passive: true });
-      
-      document.addEventListener('touchmove', function(e) {
-        touchEndY = e.touches[0].clientY;
-        
-        // Quick check for header visibility on mobile
-        if (Math.abs(touchEndY - touchStartY) > 50) {
-          updateScrollUI();
-        }
-      }, { passive: true });
-      
-      // ========== Keyboard Navigation Support ==========
-      document.addEventListener('keydown', function(e) {
-        // Show header when user presses Page Up/Home
-        if (e.key === 'PageUp' || e.key === 'Home') {
-          setTimeout(() => {
-            header?.classList.remove('hidden');
-          }, 100);
-        }
-      });
-      
-      // ========== Reset on Window Resize ==========
-      window.addEventListener('resize', function() {
-        scrollThreshold = window.innerHeight * 0.02;
-        updateScrollUI();
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
   </script>

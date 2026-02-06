@@ -1,0 +1,202 @@
+---
+// src/components/Footer.astro
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="professional-footer">
+  <div class="footer-bg-pattern"></div>
+  
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3 class="brand-title">FastAiFlow</h3>
+      <p class="footer-description">
+        Strategic AI automation that delivers measurable ROI. We align our pricing with the real value we create for your business.
+      </p>
+      <div class="social-links">
+        <a href="https://linkedin.com/company/fastaiflow" class="social-icon" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="https://twitter.com/fastaiflow" class="social-icon" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.213c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+        </a>
+      </div>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/services">Services & Pricing</a></li>
+        <li><a href="/blog">AI Education</a></li>
+        <li><a href="/contact">Book Strategy Call</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Services</h3>
+      <ul class="footer-links">
+        <li><a href="/services#ai-workflow">AI Automation</a></li>
+        <li><a href="/services#ai-chatbox">AI Chatbots</a></li>
+        <li><a href="/services#google-business">Google Business</a></li>
+        <li><a href="/services#pricing">Pricing</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <div class="contact-info">
+        <div class="contact-item">
+          <a href="mailto:dev@fastaiflow.com">dev@fastaiflow.com</a>
+        </div>
+        <div class="contact-item">
+          <span>Lead Developer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <a href="/" class="footer-logo">Fast<span>Ai</span>Flow</a>
+    <div class="legal-links">
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <div class="copyright">
+      © {currentYear} FastAiFlow.
+    </div>
+  </div>
+</footer>
+
+<style>
+  .professional-footer {
+    background: var(--bg-secondary); /* Adapts to Dark Mode automatically */
+    color: var(--text-primary);
+    padding: 4rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--border-color);
+  }
+  
+  .footer-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(0, 102, 255, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+    z-index: 1;
+  }
+  
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 3rem;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .footer-section h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  
+  .footer-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: -5px; left: 0;
+    width: 30px; height: 2px;
+    background: var(--accent-gradient);
+  }
+
+  .brand-title {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.5rem !important;
+  }
+  
+  .footer-description {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .footer-links {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .footer-links li { margin-bottom: 0.75rem; }
+  
+  .footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 0.9rem;
+  }
+  
+  .footer-links a:hover {
+    color: var(--primary-blue);
+    padding-left: 5px;
+  }
+  
+  .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+  
+  .social-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--border-color);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-primary);
+    transition: 0.3s;
+  }
+  
+  .social-icon:hover {
+    background: var(--primary-blue);
+    color: white;
+    transform: translateY(-3px);
+  }
+  
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    z-index: 2;
+    position: relative;
+  }
+  
+  .footer-logo {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  
+  .footer-logo span {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  
+  .legal-links { display: flex; gap: 1.5rem; }
+  .legal-links a, .copyright {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 768px) {
+    .footer-content { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+</style>

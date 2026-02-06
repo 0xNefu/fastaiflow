@@ -41,3 +41,18 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+
+
+Front Matter
+
+---
+title: "How AI Workflow Automation Saved 25 Hours Weekly"
+description: "Case study of automating e-commerce order processing"
+publishDate: 2024-01-16
+author: "FastAiFlow"
+category: "ai-agents-business"
+tags: ["case-study", "automation", "e-commerce", "roi"]
+draft: false
+featured: true
+---

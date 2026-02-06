@@ -1,0 +1,197 @@
+---
+// src/pages/blog.astro
+import BaseLayout from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+// Get all blog posts
+const blogPosts = await getCollection('blog');
+
+// Group posts by their category (which matches your pillars)
+const postsByCategory = {};
+blogPosts.forEach(post => {
+  const category = post.data.category;
+  if (!postsByCategory[category]) {
+    postsByCategory[category] = [];
+  }
+  postsByCategory[category].push(post);
+});
+
+// Define your 5 pillars with descriptions - MAKE SURE SLUGS MATCH ENUM ABOVE
+const pillars = [
+  { 
+    slug: 'ai-agents-business', 
+    title: 'AI Agents for Business',
+    description: 'Strategic automation for complex workflows',
+    icon: '🤖'
+  },
+  { 
+    slug: 'ai-productivity-tools', 
+    title: 'AI Productivity Tools',
+    description: 'Tools that deliver measurable 10x gains',
+    icon: '⚡'
+  },
+  { 
+    slug: 'ai-marketing-sales', 
+    title: 'AI Marketing & Sales',
+    description: 'Intelligent lead capture and conversion',
+    icon: '📈'
+  },
+  { 
+    slug: 'ai-implementation', 
+    title: 'AI Implementation',
+    description: 'Proven frameworks for successful deployment',
+    icon: '🚀'
+  },
+  { 
+    slug: 'hands-on-workflows', 
+    title: 'Hands-On Workflows',
+    description: 'Practical tutorials and build guides',
+    icon: '🔧'
+  }
+];
+---
+
+<BaseLayout title="FastAiFlow Blog | AI Education & Insights">
+  <style>
+    .blog-hero {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, #0066FF15, #10B98115);
+      border-radius: 24px;
+      margin-bottom: 4rem;
+    }
+    
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .pillar-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+      display: block;
+    }
+    
+    .pillar-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary-blue);
+      box-shadow: 0 10px 30px rgba(0, 102, 255, 0.1);
+    }
+    
+    .pillar-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .pillar-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+    
+    .pillar-description {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    
+    .pillar-stats {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+    
+    .recent-posts {
+      margin-top: 4rem;
+    }
+    
+    .post-card {
+      display: block;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+    }
+    
+    .post-card:hover {
+      border-color: var(--primary-blue);
+      transform: translateY(-2px);
+    }
+    
+    @media (max-width: 768px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <div class="blog-hero">
+    <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 1rem;">
+      AI Education & Insights
+    </h1>
+    <p style="font-size: 1.25rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+      Learn how strategic AI automation can transform your business. Explore our 5 pillars of expertise.
+    </p>
+  </div>
+  
+  <div class="pillars-grid">
+    {pillars.map(pillar => {
+      const postsInCategory = postsByCategory[pillar.slug] || [];
+      return (
+        <a href={`/blog/${pillar.slug}`} class="pillar-card">
+          <div class="pillar-icon">{pillar.icon}</div>
+          <h2 class="pillar-title">{pillar.title}</h2>
+          <p class="pillar-description">{pillar.description}</p>
+          <div class="pillar-stats">
+            <span>{postsInCategory.length} articles</span>
+            <span>→ Explore</span>
+          </div>
+        </a>
+      );
+    })}
+  </div>
+  
+  {blogPosts.length > 0 && (
+    <section class="recent-posts">
+      <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 2rem;">Latest Articles</h2>
+      <div style="display: grid; gap: 1.5rem;">
+        {blogPosts.slice(0, 3).map(post => (
+          <a href={`/blog/${post.slug}`} class="post-card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+              <div>
+                <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">{post.data.title}</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">{post.data.description}</p>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <span style="display: inline-block; background: linear-gradient(135deg, #0066FF20, #10B98120); color: var(--primary-blue); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.875rem; font-weight: 600;">
+                    {post.data.category.replace('-', ' ')}
+                  </span>
+                  {post.data.tags?.slice(0, 2).map(tag => (
+                    <span style="background: var(--bg-tertiary); color: var(--text-secondary); padding: 0.25rem 0.5rem; border-radius: 12px; font-size: 0.75rem;">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <span style="color: var(--text-muted);">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>

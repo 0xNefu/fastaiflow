@@ -1,0 +1,83 @@
+﻿import { defineConfig } from "astro/config";
+import starlight from "@astrojs/starlight";
+import react from "@astrojs/react";
+import tailwind from "@astrojs/tailwind";
+
+export default defineConfig({
+  site: "https://fastaiflow.com",
+  integrations: [
+    tailwind(),
+    react(),
+    starlight({
+      title: "FastAiFlow",
+      description: "AI Workflow Automation & Documentation",
+      customCss: ["./src/styles/starlight.css"],
+      head: [
+        // Add Google Analytics using native method
+        {
+          tag: 'script',
+          attrs: {
+            src: 'https://www.googletagmanager.com/gtag/js?id=G-5MKW1BWZ2B',
+            async: true,
+          },
+        },
+        {
+          tag: 'script',
+          content: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-5MKW1BWZ2B');
+          `,
+        },
+      ],
+      social: [
+        {
+          icon: "github",
+          label: "GitHub",
+          href: "https://github.com/0xNefu/fastaiflow",
+        },
+        {
+          icon: "twitter",
+          label: "X/Twitter",
+          href: "https://twitter.com/fastaiflow",
+        },
+        {
+          icon: "email",
+          label: "Email",
+          href: "mailto:dev@fastaiflow.com",
+        },
+      ],
+      sidebar: [
+        {
+          label: "🚀 Services",
+          items: [
+            { label: "AI Workflow Automation", slug: "services/ai-workflows" },
+            { label: "AI Business Chatbox", slug: "services/business-chatbox" },
+            { label: "Google Business Setup", slug: "services/google-setup" },
+          ],
+        },
+        {
+          label: "📚 AI Solutions",
+      items: [
+  { label: "AI Agents for Business", slug: "blog/ai-agents-business" },
+  { label: "AI Productivity Tools", slug: "blog/ai-productivity-tools" },
+  { label: "AI for Marketing & Sales", slug: "blog/ai-marketing-sales" },
+  { label: "AI Implementation", slug: "blog/ai-implementation" },
+  { label: "Hands-On AI Workflows", slug: "blog/hands-on-workflows" },
+],
+        },
+        {
+          label: "🎯 Free Guides",
+          autogenerate: { directory: "guides" },
+        },
+        {
+          label: "📊 Case Studies",
+          autogenerate: { directory: "case-studies" },
+        },
+      ],
+    }),
+  ],
+});
+
+
